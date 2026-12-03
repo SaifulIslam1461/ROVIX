@@ -1,1860 +1,1345 @@
+
 <!DOCTYPE html>
 <html lang="bn" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROVIX - Premium Leather & Footwear Brand</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ওয়াইফাই ম্যানেজমেন্ট</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri for crisp Bengali typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://images.unsplash.com">
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
-                    colors: {
-                        gold: {
-                            100: '#FDF8E1',
-                            300: '#F3E5AB',
-                            400: '#E6CA65',
-                            500: '#D4AF37',
-                            600: '#AA820A',
-                            700: '#856404'
-                        },
-                        matte: {
-                            900: '#0B0B0B',
-                            800: '#141414',
-                            700: '#1F1F1F',
-                            600: '#2A2A2A'
-                        },
-                        leather: {
-                            900: '#23140C',
-                            800: '#3D2314',
-                            700: '#58351F'
-                        }
-                    },
                     fontFamily: {
                         sans: ['"Hind Siliguri"', 'sans-serif'],
-                        serif: ['Cinzel', 'serif']
+                    },
+                    colors: {
+                        obsidian: '#090d16',
+                        navycard: '#111827',
+                        emeraldDeep: '#064e3b',
+                        emeraldGlow: '#10b981',
+                        goldAccent: '#f59e0b',
+                        goldLight: '#fcd34d',
+                    },
+                    boxShadow: {
+                        'emerald-glow': '0 0 20px rgba(16, 185, 129, 0.25)',
+                        'gold-glow': '0 0 20px rgba(245, 158, 11, 0.25)',
+                        'rose-glow': '0 0 20px rgba(244, 63, 94, 0.3)',
+                        'blue-glow': '0 0 20px rgba(59, 130, 246, 0.25)',
                     }
                 }
             }
         }
     </script>
+
     <style>
+        /* Custom scrollbar & mobile native feel */
         body {
-            font-family: 'Hind Siliguri', sans-serif;
-            background-color: #0B0B0B;
-            color: #E2E8F0;
+            background-color: #090d16;
+            color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
         }
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #FFF1B0 0%, #D4AF37 50%, #9A7B1C 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+
+        /* Subtle background radial mesh */
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(6, 78, 59, 0.35) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
         }
-        .gold-gradient-bg {
-            background: linear-gradient(135deg, #E6CA65 0%, #D4AF37 50%, #B08B1E 100%);
+
+        /* Custom animations */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
         }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+        .animate-pulse-slow {
+            animation: pulse-ring 3s infinite ease-in-out;
         }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #141414;
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #D4AF37;
-            border-radius: 4px;
+        .animate-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
+        /* Hide scrollbars cleanly where needed */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col bg-matte-900 text-stone-200">
+<body class="bg-obsidian bg-mesh min-h-screen flex flex-col justify-between selection:bg-emeraldGlow selection:text-obsidian">
 
-    <div class="bg-gradient-to-r from-matte-900 via-leather-900 to-matte-900 text-gold-300 text-xs sm:text-sm py-2 border-b border-gold-500/20 px-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <span id="site-top-notice" class="hidden sm:inline font-medium">
-                <i class="fa-solid fa-crown text-gold-500 mr-1.5"></i> আন্তর্জাতিক মানের ১০০% জেনুইন লেদার ও ফুটওয়্যার
-            </span>
-            <span class="w-full sm:w-auto text-center font-semibold">
-                <i class="fa-brands fa-whatsapp text-green-400 text-sm mr-1"></i> সরাসরি কল/হোয়াটসঅ্যাপ: 
-                <a id="header-phone-link" href="https://wa.me/8801620839283" target="_blank" class="text-amber-300 underline font-bold">
-                    <span id="header-phone-display">01620839283</span>
-                </a>
-            </span>
-            <span class="hidden md:inline text-xs text-stone-400">ডেলিভারিতে পণ্য দেখে পেমেন্ট সুবিধা</span>
-        </div>
-    </div>
+    <!-- Main Mobile-First Container -->
+    <div class="w-full max-w-lg mx-auto px-4 pt-4 pb-24 flex-1">
 
-    <header class="bg-matte-800/95 backdrop-blur border-b border-gold-500/30 sticky top-0 z-40 shadow-2xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <div class="flex items-center gap-3 cursor-pointer" onclick="switchCategory('all')">
-                    <div class="relative w-12 h-12 rounded-full border-2 border-gold-500 flex items-center justify-center bg-matte-900 shadow-lg shadow-gold-500/10 group">
-                        <i class="fa-solid fa-crown text-gold-500 text-xs absolute -top-1"></i>
-                        <span class="font-serif text-2xl font-black gold-gradient-text tracking-tighter">R</span>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-1">
-                            <span class="text-2xl font-black font-serif tracking-widest text-white">ROVIX</span>
-                            <span class="text-[9px] bg-gold-500 text-matte-900 font-bold px-1 rounded uppercase">TM</span>
-                        </div>
-                        <span class="text-[9px] uppercase tracking-wider text-gold-400 block font-semibold leading-none">Walk with Class, Live with Confidence</span>
-                    </div>
+        <!-- 1. TOP HEADER -->
+        <header class="flex items-center justify-between mb-5 bg-navycard/80 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-3 shadow-lg">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldGlow to-emerald-700 flex items-center justify-center text-obsidian shadow-emerald-glow">
+                    <i class="fa-solid fa-wifi text-lg font-bold"></i>
                 </div>
-
-                <nav id="dynamic-nav-categories" class="hidden lg:flex items-center gap-6 font-medium text-stone-300 text-sm"></nav>
-
-                <div class="flex items-center gap-3">
-                    <button onclick="openSearchModal()" class="p-2.5 text-stone-300 hover:text-gold-400 transition rounded-full hover:bg-matte-700" title="খুঁজুন">
-                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
-                    </button>
-
-                    <button onclick="toggleCartDrawer()" class="relative p-2.5 bg-matte-700 text-gold-400 hover:bg-matte-600 border border-gold-500/30 transition rounded-full flex items-center justify-center shadow-md">
-                        <i class="fa-solid fa-bag-shopping text-xl"></i>
-                        <span id="cart-badge" class="absolute -top-1 -right-1 gold-gradient-bg text-matte-900 text-xs font-black rounded-full h-5 w-5 flex items-center justify-center border-2 border-matte-800">0</span>
-                    </button>
-
-                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-stone-300 hover:text-gold-400">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div id="mobile-menu" class="hidden lg:hidden bg-matte-800 border-b border-gold-500/20 px-4 py-4 space-y-2 text-sm font-semibold">
-            <div id="mobile-nav-categories" class="flex flex-col gap-2"></div>
-        </div>
-    </header>
-
-    <main id="main-container" class="flex-grow"></main>
-
-    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" role="dialog" aria-modal="true">
-        <div onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity"></div>
-        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
-            <div class="w-screen max-w-md bg-matte-800 border-l border-gold-500/30 shadow-2xl flex flex-col text-stone-200">
-                <div class="p-6 bg-matte-900 border-b border-gold-500/20 flex items-center justify-between">
-                    <h2 class="text-xl font-bold flex items-center gap-2 font-serif">
-                        <i class="fa-solid fa-bag-shopping text-gold-500"></i> শপিং ব্যাগ
-                    </h2>
-                    <button onclick="toggleCartDrawer()" class="text-stone-400 hover:text-white p-2">
-                        <i class="fa-solid fa-xmark text-xl"></i>
-                    </button>
-                </div>
-                <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar"></div>
-                <div class="p-6 border-t border-gold-500/20 bg-matte-900 space-y-4">
-                    <div class="space-y-2 text-sm text-stone-300">
-                        <div class="flex justify-between">
-                            <span>পণ্যের মোট দাম:</span>
-                            <span id="cart-subtotal" class="font-bold text-white">৳০</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span>ডেলিভারি চার্জ:</span>
-                            <span id="cart-shipping" class="font-bold text-white">৳৭০</span>
-                        </div>
-                        <div class="flex justify-between text-base font-black text-gold-400 pt-2 border-t border-stone-700">
-                            <span>সর্বমোট টাকা:</span>
-                            <span id="cart-grandtotal">৳৭০</span>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 gap-2">
-                        <button onclick="openCheckoutModal()" class="w-full gold-gradient-bg hover:opacity-90 text-matte-900 py-3.5 rounded-xl font-black text-center transition shadow-lg shadow-gold-500/10 uppercase tracking-wider text-sm flex items-center justify-center gap-2">
-                            <span>অর্ডার সম্পন্ন করুন</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a id="whatsapp-cart-link" href="#" target="_blank" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold text-xs text-center transition flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-base"></i> হোয়াটসঅ্যাপে সরাসরি অর্ডার দিন
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="checkout-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
-        <div class="flex items-center justify-center min-h-screen px-4 py-8 text-center sm:block sm:p-0">
-            <div onclick="closeCheckoutModal()" class="fixed inset-0 transition-opacity bg-black/80 backdrop-blur-md"></div>
-            <div class="inline-block w-full max-w-xl my-8 overflow-hidden text-left align-middle transition-all transform bg-matte-800 border border-gold-500/40 rounded-2xl shadow-2xl text-stone-200">
-                <div class="bg-matte-900 p-6 border-b border-gold-500/30 flex justify-between items-center">
-                    <div>
-                        <h3 class="text-xl font-bold font-serif text-gold-400">অর্ডার নিশ্চিতকরণ</h3>
-                        <p class="text-xs text-stone-400 mt-1">পণ্য কিনতে নিচের তথ্যগুলো পূরণ করুন</p>
-                    </div>
-                    <button onclick="closeCheckoutModal()" class="text-stone-400 hover:text-white">
-                        <i class="fa-solid fa-xmark text-xl"></i>
-                    </button>
-                </div>
-                <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="p-6 space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-gold-300 uppercase mb-1">আপনার নাম *</label>
-                            <input type="text" required id="cust-name" placeholder="মো: সাইফুল ইসলাম তারেক" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white focus:border-gold-500 focus:outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gold-300 uppercase mb-1">মোবাইল নম্বর *</label>
-                            <input type="tel" required id="cust-phone" placeholder="017xxxxxxxx" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white focus:border-gold-500 focus:outline-none text-sm">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-gold-300 uppercase mb-1">শিপিং এলাকা *</label>
-                            <select id="cust-city" onchange="updateShippingFee()" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white focus:border-gold-500 focus:outline-none text-sm">
-                                <option value="dhaka">ঢাকার ভিতরে (ডেলিভারি ৳৭০)</option>
-                                <option value="outside">ঢাকার বাইরে (ডেলিভারি ৳১৩০)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gold-300 uppercase mb-1">পেমেন্ট মেথড *</label>
-                            <select id="cust-payment-method" onchange="togglePaymentInstructions()" class="w-full px-4 py-2.5 bg-matte-900 border border-gold-500/50 rounded-xl text-amber-300 font-bold focus:border-gold-500 focus:outline-none text-sm">
-                                <option value="cod">ক্যাশ অন ডেলিভারি (COD)</option>
-                                <option value="bkash">বিকাশ (bKash)</option>
-                                <option value="nagad">নগদ (Nagad)</option>
-                                <option value="rocket">রকেট (Rocket)</option>
-                                <option value="bank">ব্যাংক ট্রান্সফার (Bank Transfer)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div id="payment-instructions" class="hidden p-3 bg-matte-900 rounded-xl border border-gold-500/30 text-xs space-y-1">
-                        <p class="text-amber-300 font-bold" id="pay-number-text">বিকাশ সেন্ড মানি নম্বর: 01620839283</p>
-                        <p class="text-stone-400">টাকা পাঠানোর পর ট্রানজেকশন আইডি (TrxID) নিচে লিখুন:</p>
-                        <input type="text" id="cust-trxid" placeholder="যেমন: 8N7A6D5E" class="w-full px-3 py-1.5 bg-matte-800 border border-stone-700 rounded-lg text-white mt-1">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gold-300 uppercase mb-1">সম্পূর্ণ ঠিকানা *</label>
-                        <textarea required id="cust-address" rows="2" placeholder="বাড়ি নম্বর, রোড নম্বর, এলাকা ও থানার নাম..." class="w-full px-4 py-2 bg-matte-900 border border-stone-700 rounded-xl text-white focus:border-gold-500 focus:outline-none text-sm"></textarea>
-                    </div>
-                    <div class="bg-matte-900 p-4 rounded-xl border border-stone-700 space-y-1.5 text-sm">
-                        <div class="flex justify-between text-stone-400">
-                            <span>পণ্যের মূল্য:</span>
-                            <span id="chk-subtotal" class="font-bold text-white">৳০</span>
-                        </div>
-                        <div class="flex justify-between text-stone-400">
-                            <span>ডেলিভারি চার্জ:</span>
-                            <span id="chk-shipping" class="font-bold text-white">৳৭০</span>
-                        </div>
-                        <div class="flex justify-between text-base font-black text-gold-400 border-t border-stone-800 pt-2">
-                            <span>সর্বমোট প্রদেয়:</span>
-                            <span id="chk-grandtotal">৳৭০</span>
-                        </div>
-                    </div>
-                    <div class="pt-2 flex justify-end gap-3">
-                        <button type="button" onclick="closeCheckoutModal()" class="px-5 py-2.5 border border-stone-700 rounded-xl text-stone-400 font-semibold hover:bg-matte-700">বাতিল</button>
-                        <button type="submit" class="px-6 py-2.5 gold-gradient-bg text-matte-900 rounded-xl font-extrabold shadow-lg shadow-gold-500/20">অর্ডার নিশ্চিত করুন</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <div id="admin-login-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
-        <div class="flex items-center justify-center min-h-screen px-4 text-center">
-            <div onclick="closeAdminLoginModal()" class="fixed inset-0 bg-black/80 backdrop-blur-md"></div>
-            <div class="inline-block w-full max-w-md p-8 my-8 text-left transition-all transform bg-matte-800 border border-gold-500/50 rounded-2xl shadow-2xl relative z-10">
-                <div class="text-center mb-6">
-                    <div class="w-14 h-14 rounded-full border-2 border-gold-500 bg-matte-900 flex items-center justify-center mx-auto mb-3 shadow-lg shadow-gold-500/20">
-                        <i class="fa-solid fa-lock text-gold-500 text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold font-serif text-white">ROVIX সিকিউর এডমিন পোর্টাল</h3>
-                    <p class="text-xs text-stone-400 mt-1">প্রবেশ করতে সিকিউরিটি পাসওয়ার্ড দিন</p>
-                </div>
-                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-gold-300 uppercase mb-1">সিকিউরিটি পাসওয়ার্ড *</label>
-                        <input type="password" required id="admin-pass-input" placeholder="পাসওয়ার্ড টাইপ করুন..." class="w-full px-4 py-3 bg-matte-900 border border-stone-700 rounded-xl text-white focus:border-gold-500 focus:outline-none">
-                    </div>
-                    <button type="submit" class="w-full gold-gradient-bg text-matte-900 font-extrabold py-3 rounded-xl shadow-lg transition">লগইন করুন</button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <div id="search-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden p-4 flex justify-center items-start pt-20">
-        <div class="bg-matte-800 border border-gold-500/30 w-full max-w-xl rounded-2xl shadow-2xl p-4 overflow-hidden">
-            <div class="flex items-center border-b border-stone-700 pb-2 gap-3 px-2">
-                <i class="fa-solid fa-magnifying-glass text-gold-500 text-xl"></i>
-                <input type="text" id="search-input" onkeyup="handleSearch(this.value)" placeholder="জুতো, মানিব্যাগ, ব্যাগ, বেল্ট খুঁজুন..." class="w-full text-lg bg-transparent text-white focus:outline-none">
-                <button onclick="closeSearchModal()" class="text-stone-400 hover:text-white">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
-            </div>
-            <div id="search-results" class="max-h-80 overflow-y-auto mt-4 space-y-2 divide-y divide-stone-700/50">
-                <p class="text-center text-stone-400 py-6 text-sm">খুঁজতে পণ্যের নাম টাইপ করুন</p>
-            </div>
-        </div>
-    </div>
-
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <footer id="store-footer" class="bg-matte-900 text-stone-300 pt-16 pb-8 border-t border-gold-500/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-                <div class="space-y-4">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-full border border-gold-500 bg-matte-800 flex items-center justify-center font-serif text-gold-400 font-bold">R</div>
-                        <span class="text-2xl font-serif font-bold text-white tracking-wider">ROVIX</span>
-                    </div>
-                    <p id="footer-about-text" class="text-stone-400 text-xs leading-relaxed">
-                        প্রিমিয়াম জেনুইন লেদার ও আর্টিসানাল ফুটওয়্যার ব্র্যান্ড। আন্তর্জাতিক মান ও সেরা রুচির মেলবন্ধনে প্রতিটি পণ্য তৈরি।
+                <div>
+                    <h1 class="text-lg font-bold tracking-wide text-white leading-tight">ওয়াইফাই ম্যানেজমেন্ট</h1>
+                    <p id="currentMonthBadge" class="text-xs text-goldLight font-medium flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emeraldGlow inline-block animate-ping"></span>
+                        <span>লোড হচ্ছে...</span>
                     </p>
-                    <div class="flex items-center gap-3 pt-2">
-                        <a id="footer-fb-link" href="https://facebook.com/rovixbd" target="_blank" class="w-8 h-8 rounded-full bg-matte-800 border border-stone-700 text-gold-400 flex items-center justify-center hover:border-gold-500 transition">
-                            <i class="fa-brands fa-facebook-f text-xs"></i>
-                        </a>
-                        <a id="footer-ig-link" href="https://instagram.com/rovixbd" target="_blank" class="w-8 h-8 rounded-full bg-matte-800 border border-stone-700 text-gold-400 flex items-center justify-center hover:border-gold-500 transition">
-                            <i class="fa-brands fa-instagram text-xs"></i>
-                        </a>
-                        <a id="footer-wa-link" href="https://wa.me/8801620839283" target="_blank" class="w-8 h-8 rounded-full bg-matte-800 border border-stone-700 text-green-400 flex items-center justify-center hover:border-green-500 transition">
-                            <i class="fa-brands fa-whatsapp text-xs"></i>
-                        </a>
+                </div>
+            </div>
+
+            <!-- Action Menu (Backup / Reset / Simulate New Month) -->
+            <div class="flex items-center gap-2">
+                <button onclick="openSettingsModal()" title="সেটিংস ও ব্যাকআপ" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 transition flex items-center justify-center text-gray-300 border border-white/10">
+                    <i class="fa-solid fa-sliders text-sm"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. SUMMARY DASHBOARD (ড্যাশবোর্ড) -->
+        <section aria-label="ড্যাশবোর্ড সারসংক্ষেপ" class="mb-6">
+            <div class="flex items-center justify-between mb-2.5 px-1">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-pie text-goldAccent"></i> ড্যাশবোর্ড সারসংক্ষেপ
+                </h2>
+                <span class="text-[11px] text-emeraldGlow bg-emeraldGlow/10 px-2 py-0.5 rounded-full border border-emeraldGlow/20">লাইভ হিসাব</span>
+            </div>
+
+            <!-- Hero Net Profit Card -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#082f26] via-[#0d1f22] to-[#111827] border border-emeraldGlow/30 p-5 mb-3 shadow-emerald-glow">
+                <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-goldAccent/10 blur-xl pointer-events-none"></div>
+                <div class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-emeraldGlow/15 blur-xl pointer-events-none"></div>
+
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-medium text-emerald-200/80 mb-1">নিট প্রফিট (আয় - খরচ)</p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-goldAccent">৳</span>
+                            <h3 id="statNetProfit" class="text-3xl sm:text-4xl font-bold text-white tracking-tight">০</h3>
+                        </div>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent">
+                        <i class="fa-solid fa-sack-dollar text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- Mini progress bar comparing income vs expense -->
+                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span class="text-gray-300">আয় বনাম খরচ অনুপাত</span>
+                    <span id="profitMarginText" class="font-semibold text-emeraldGlow">১০০% লাভ</span>
+                </div>
+            </div>
+
+            <!-- 4 Compact Metric Cards (2x2 Grid) -->
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Total Income -->
+                <div class="bg-navycard/90 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-emeraldGlow/15 text-emeraldGlow flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-arrow-trend-up text-base"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] text-gray-400 truncate">মোট আয় (আদায়)</p>
+                        <p id="statTotalIncome" class="text-base sm:text-lg font-bold text-emeraldGlow truncate">৳ ০</p>
+                    </div>
+                </div>
+
+                <!-- Total Expense -->
+                <div class="bg-navycard/90 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-arrow-trend-down text-base"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] text-gray-400 truncate">মোট খরচ</p>
+                        <p id="statTotalExpense" class="text-base sm:text-lg font-bold text-rose-400 truncate">৳ ০</p>
+                    </div>
+                </div>
+
+                <!-- Total Customers -->
+                <div class="bg-navycard/90 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-users text-base"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] text-gray-400 truncate">মোট সক্রিয় গ্রাহক</p>
+                        <p id="statTotalCustomers" class="text-base sm:text-lg font-bold text-white truncate">০ জন</p>
+                    </div>
+                </div>
+
+                <!-- Total Due Amount -->
+                <div class="bg-navycard/90 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-clock-rotate-left text-base"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] text-gray-400 truncate">মোট বকেয়া টাকা</p>
+                        <p id="statTotalDue" class="text-base sm:text-lg font-bold text-amber-400 truncate">৳ ০</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. THREE UNIQUE CIRCULAR/ROUNDED ACTION BOXES (তিনটি ইউনিক গোলাকার ছোট বক্স) -->
+        <section aria-label="প্রধান মেনু বক্স" class="mb-7">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">কুইক অ্যাকশন মেনু</h2>
+                <span class="text-[11px] text-gray-500">যেকোনো বক্সে ট্যাপ করুন</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+                <!-- Box 1: গ্রাহকের তথ্য (Customer Info) -->
+                <button onclick="switchTab('customers')" id="boxBtnCustomers"
+                    class="group relative flex flex-col items-center justify-center p-3 rounded-[2rem] bg-gradient-to-b from-slate-800/90 to-navycard border-2 border-sky-500/40 shadow-blue-glow active:scale-95 transition-all duration-200 aspect-square">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-600 to-cyan-400 flex items-center justify-center text-obsidian shadow-md mb-2 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-address-book text-lg"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-bold text-white text-center leading-tight">গ্রাহকের তথ্য</span>
+                    <span id="badgeCustomerCount" class="mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">০ জন</span>
+                </button>
+
+                <!-- Box 2: খরচ এন্ট্রি (Expense Entry) -->
+                <button onclick="switchTab('expenses')" id="boxBtnExpenses"
+                    class="group relative flex flex-col items-center justify-center p-3 rounded-[2rem] bg-gradient-to-b from-slate-800/90 to-navycard border border-white/10 hover:border-goldAccent/50 active:scale-95 transition-all duration-200 aspect-square">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-600 to-goldLight flex items-center justify-center text-obsidian shadow-md mb-2 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-invoice-dollar text-lg"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-bold text-white text-center leading-tight">খরচ এন্ট্রি</span>
+                    <span id="badgeExpenseCount" class="mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-goldLight">০ টি</span>
+                </button>
+
+                <!-- Box 3: বকেয়া তালিকা (Auto Due List) -->
+                <button onclick="switchTab('dues')" id="boxBtnDues"
+                    class="group relative flex flex-col items-center justify-center p-3 rounded-[2rem] bg-gradient-to-b from-slate-800/90 to-navycard border border-white/10 hover:border-rose-500/50 active:scale-95 transition-all duration-200 aspect-square">
+                    <!-- Live Floating Alert Badge -->
+                    <span id="dueAlertBadge" class="absolute -top-1.5 -right-1.5 min-w-[26px] h-[26px] px-1.5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center border-2 border-obsidian shadow-rose-glow animate-pulse-slow">
+                        ০
+                    </span>
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-rose-600 to-orange-400 flex items-center justify-center text-white shadow-md mb-2 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bell-concierge text-lg"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-bold text-white text-center leading-tight">বকেয়া তালিকা</span>
+                    <span id="badgeDueSub" class="mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">অটো আপডেট</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. DYNAMIC WORKSPACE AREA (Changes based on selected circular box) -->
+        <main id="workspaceContainer" class="animate-slide-up">
+            <!-- Content injected dynamically via JavaScript -->
+        </main>
+
+    </div>
+
+    <!-- TOAST NOTIFICATION BANNER -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4 w-[90%] max-w-sm">
+        <div class="bg-slate-900/95 backdrop-blur-md border border-emeraldGlow/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div id="toastIcon" class="w-8 h-8 rounded-full bg-emeraldGlow/20 text-emeraldGlow flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <p id="toastMessage" class="text-sm font-medium leading-snug">সফলভাবে সম্পন্ন হয়েছে!</p>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT CUSTOMER -->
+    <div id="customerModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-navycard border border-white/15 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                <h3 id="customerModalTitle" class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-sky-400"></i> নতুন গ্রাহক যুক্ত করুন
+                </h3>
+                <button onclick="closeCustomerModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="customerForm" onsubmit="saveCustomer(event)" class="space-y-3.5">
+                <input type="hidden" id="custId">
+                
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">গ্রাহকের নাম *</label>
+                    <input type="text" id="custName" required placeholder="যেমন: মো: আরিফুল ইসলাম"
+                        class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emeraldGlow">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1">মোবাইল নম্বর *</label>
+                        <input type="tel" id="custPhone" required placeholder="017XXXXXXXX"
+                            class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emeraldGlow">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1">মাসিক বিল (৳) *</label>
+                        <input type="number" id="custBill" required min="1" placeholder="500"
+                            class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emeraldGlow">
                     </div>
                 </div>
 
                 <div>
-                    <h4 class="text-white font-bold text-sm uppercase mb-4 border-b border-stone-800 pb-2">ক্যাটাগরি সমূহ</h4>
-                    <ul id="footer-categories-list" class="space-y-2 text-xs text-stone-400"></ul>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">রুম নম্বর / বাসার ঠিকানা *</label>
+                    <input type="text" id="custAddress" required placeholder="যেমন: ২য় তলা, রুম নং-২০৪"
+                        class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emeraldGlow">
                 </div>
 
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1">বিলের নির্ধারিত তারিখ (প্রতি মাস) *</label>
+                        <select id="custDueDay" required
+                            class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emeraldGlow">
+                            <!-- Days 1-31 populated via JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1">সংযোগের অবস্থা</label>
+                        <select id="custStatus"
+                            class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emeraldGlow">
+                            <option value="active">সক্রিয় (Active)</option>
+                            <option value="inactive">বন্ধ (Inactive)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-2.5 text-[11px] text-amber-200 flex items-start gap-2">
+                    <i class="fa-solid fa-circle-info mt-0.5 text-amber-400"></i>
+                    <span>নির্ধারিত তারিখ চলে আসলে বা পার হয়ে গেলে এবং বিল অপরিশোধিত থাকলে গ্রাহকের নাম স্বয়ংক্রিয়ভাবে <b>"বকেয়া তালিকা"</b> বক্সে চলে যাবে।</span>
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeCustomerModal()" class="flex-1 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-sm font-semibold">
+                        বাতিল
+                    </button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emeraldGlow to-emerald-600 text-obsidian text-sm font-bold shadow-emerald-glow active:scale-95 transition">
+                        সংরক্ষণ করুন
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: WHATSAPP 3 MESSAGE CARDS (শুভেচ্ছা, বকেয়া, পরিশোধ) -->
+    <div id="waCardsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-navycard border border-emeraldGlow/30 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
                 <div>
-                    <h4 class="text-white font-bold text-sm uppercase mb-4 border-b border-stone-800 pb-2">গ্রাহক সেবা</h4>
-                    <ul class="space-y-2 text-xs text-stone-400">
-                        <li><a href="#" class="hover:text-gold-400">৭ দিনের রিটার্ন পলিসি</a></li>
-                        <li><a href="#" class="hover:text-gold-400">লেদার কেয়ার নির্দেশিকা</a></li>
-                        <li><a href="#" class="hover:text-gold-400">ওয়ারেন্টি শর্তাবলী</a></li>
-                        <li><a href="#" class="hover:text-gold-400">ডেলিভারি ট্র্যাকিং</a></li>
-                    </ul>
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-emeraldGlow text-xl"></i> হোয়াটসঅ্যাপ মেসেজ কার্ড
+                    </h3>
+                    <p id="waModalSub" class="text-xs text-gray-400 mt-0.5">গ্রাহককে পাঠানোর জন্য নিচের যেকোনো কার্ড বেছে নিন</p>
                 </div>
-
-                <div>
-                    <h4 class="text-white font-bold text-sm uppercase mb-4 border-b border-stone-800 pb-2">যোগাযোগ ও আউটলেট</h4>
-                    <ul class="space-y-3 text-xs text-stone-400">
-                        <li class="flex items-start gap-2">
-                            <i class="fa-solid fa-location-dot text-gold-500 mt-0.5"></i>
-                            <div>
-                                <span id="footer-address-display">লেভেল ৪, বসুন্ধরা সিটি শপিং মল, ঢাকা</span>
-                                <a id="footer-map-link" href="https://maps.google.com" target="_blank" class="block text-[10px] text-gold-400 underline mt-0.5">গুগল ম্যাপে দেখুন</a>
-                            </div>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-green-400"></i>
-                            <span id="footer-phone-display">01620839283</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-envelope text-gold-500"></i>
-                            <span id="footer-email-display">support@rovixbd.com</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="border-t border-stone-800 pt-6 text-center text-xs text-stone-500 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <p>© ২০২৬ ROVIX Football & Leather Goods. সর্বস্বত্ব সংরক্ষিত।</p>
-                <button onclick="openAdminLoginModal()" class="text-stone-600 hover:text-gold-500 text-[11px] transition flex items-center gap-1">
-                    <i class="fa-solid fa-lock"></i> <span>এডমিন পোর্টাল</span>
+                <button onclick="closeWaCardsModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
+
+            <div id="waCardsContainer" class="space-y-3">
+                <!-- 3 WhatsApp Cards injected via JS -->
+            </div>
         </div>
-    </footer>
+    </div>
 
+    <!-- MODAL: SETTINGS / BILLING CYCLE / DEMO TOOLS -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-navycard border border-white/15 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-slide-up">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-goldAccent"></i> অ্যাপ সেটিংস ও টুলস
+                </h3>
+                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <!-- Simulate Next Billing Month -->
+                <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-3.5">
+                    <h4 class="text-sm font-bold text-white mb-1">নতুন মাসের বিলিং শুরু করুন</h4>
+                    <p class="text-xs text-gray-400 mb-3">নতুন মাস শুরু হলে সব সক্রিয় গ্রাহকের বিল নতুন করে নির্ধারিত তারিখে বকেয়া হিসেবে গণ্য হবে।</p>
+                    <button onclick="startNewBillingCycle()" class="w-full py-2.5 rounded-xl bg-goldAccent/20 hover:bg-goldAccent/30 border border-goldAccent/40 text-goldLight text-xs font-bold transition">
+                        <i class="fa-solid fa-calendar-plus mr-1"></i> সকলকে নতুন মাসের বকেয়া হিসেবে সেট করুন
+                    </button>
+                </div>
+
+                <!-- Export / Backup JSON -->
+                <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-3.5">
+                    <h4 class="text-sm font-bold text-white mb-1">ডেটা ব্যাকআপ নিন</h4>
+                    <p class="text-xs text-gray-400 mb-3">আপনার সকল গ্রাহক ও খরচের হিসাব টেক্সট/JSON আকারে কপি করে রাখুন।</p>
+                    <button onclick="copyBackupData()" class="w-full py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-bold transition">
+                        <i class="fa-solid fa-copy mr-1"></i> ব্যাকআপ ডেটা ক্লিপবোর্ডে কপি করুন
+                    </button>
+                </div>
+
+                <!-- Reset Sample Data -->
+                <div class="bg-obsidian/80 border border-rose-500/20 rounded-2xl p-3.5">
+                    <h4 class="text-sm font-bold text-rose-400 mb-1">রিসেট ও স্যাম্পল ডেটা</h4>
+                    <p class="text-xs text-gray-400 mb-3">সব তথ্য মুছে ফেলে আবার শুরুর ডেমো ডেটা লোড করতে নিচে চাপুন।</p>
+                    <button onclick="resetToSampleData()" class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> স্যাম্পল ডেটা রিসেট করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
     <script>
-        const initialCategories = [
-            { id: 'shoes', name: 'জুতো ও ফুটওয়্যার', icon: 'fa-shoe-prints' },
-            { id: 'wallets', name: 'মানিব্যাগ', icon: 'fa-wallet' },
-            { id: 'bags', name: 'লেদার ব্যাগ', icon: 'fa-briefcase' },
-            { id: 'belts', name: 'লেদার বেল্ট', icon: 'fa-tape' },
-            { id: 'jackets', name: 'লেদার জ্যাকেট', icon: 'fa-vest' },
-            { id: 'accessories', name: 'এক্সেসরিজ', icon: 'fa-glasses' }
+        // ==========================================
+        // 1. STATE & LOCALSTORAGE INITIALIZATION
+        // ==========================================
+        const STORAGE_KEY = 'wifi_manager_bd_v1';
+
+        const BENGALI_MONTHS = [
+            'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+            'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
         ];
 
-        const initialProducts = [
-            {
-                id: 201,
-                name: "রোভিক্স গোল্ড মেডেলিয়ন প্রিমিয়াম স্নিকার্স",
-                category: "shoes",
-                price: 3450,
-                oldPrice: 4200,
-                badge: "BESTSELLER",
-                sizes: "40, 41, 42, 43, 44",
-                colors: "Black, Gold",
-                stock: 15,
-                rating: 5.0,
-                reviewsCount: 42,
-                images: [
-                    "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&auto=format&fit=crop&q=80",
-                    "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop&q=80"
+        const TODAY = new Date();
+        const CURRENT_DAY = TODAY.getDate(); // e.g., 3
+        const CURRENT_MONTH_KEY = `${TODAY.getFullYear()}-${String(TODAY.getMonth() + 1).padStart(2, '0')}`;
+        const CURRENT_MONTH_LABEL = `${BENGALI_MONTHS[TODAY.getMonth()]} ${toBengaliNumber(TODAY.getFullYear())}`;
+
+        let activeTab = 'dues'; // Default to 'dues' or 'customers' - let's show 'dues' first so user immediately sees the magic, or 'customers'
+        let searchQuery = '';
+
+        // Default realistic sample data tailored to TODAY's date so auto-due works out-of-the-box
+        function getInitialSampleData() {
+            // Make sure some customers have dueDay <= CURRENT_DAY (so they appear in Due List immediately)
+            // and some have dueDay > CURRENT_DAY (upcoming) or already paid this month.
+            const overdueDay1 = Math.max(1, CURRENT_DAY - 2);
+            const overdueDay2 = Math.max(1, CURRENT_DAY - 1);
+            const dueToday = CURRENT_DAY;
+            const upcomingDay = Math.min(28, CURRENT_DAY + 7);
+
+            return {
+                customers: [
+                    {
+                        id: 'c1',
+                        name: 'মো: তানভীর আহমেদ',
+                        phone: '01711223344',
+                        address: '২য় তলা, রুম-২০১',
+                        bill: 600,
+                        dueDay: overdueDay1,
+                        status: 'active',
+                        paidMonth: '' // Unpaid -> Will automatically show in Due List!
+                    },
+                    {
+                        id: 'c2',
+                        name: 'সাব্বির হোসেন',
+                        phone: '01819887766',
+                        address: '৩য় তলা, রুম-৩০৫',
+                        bill: 500,
+                        dueDay: dueToday,
+                        status: 'active',
+                        paidMonth: '' // Due today -> Will automatically show in Due List!
+                    },
+                    {
+                        id: 'c3',
+                        name: 'ফারহানা আক্তার',
+                        phone: '01912345678',
+                        address: 'নিচতলা, ফ্ল্যাট-এ১',
+                        bill: 800,
+                        dueDay: overdueDay2,
+                        status: 'active',
+                        paidMonth: '' // Overdue -> Will automatically show in Due List!
+                    },
+                    {
+                        id: 'c4',
+                        name: 'কামরুল হাসান',
+                        phone: '01670112233',
+                        address: '৪র্থ তলা, রুম-৪০২',
+                        bill: 500,
+                        dueDay: 1,
+                        status: 'active',
+                        paidMonth: CURRENT_MONTH_KEY // Already paid this month -> Counts in Income!
+                    },
+                    {
+                        id: 'c5',
+                        name: 'নাজমুল হুদা',
+                        phone: '01552443322',
+                        address: '২য় তলা, রুম-২০৪',
+                        bill: 700,
+                        dueDay: upcomingDay,
+                        status: 'active',
+                        paidMonth: '' // Upcoming due date -> Not overdue yet
+                    }
                 ],
-                description: "এক্সট্রা কমফোর্ট কুশনিং সোলে তৈরি রিয়েল লেদার লাক্সারি স্নিকার্স। টেকসই ও আরামদায়ক।"
-            },
-            {
-                id: 202,
-                name: "রোভিক্স অক্সফোর্ড ফরমাল এক্সিকিউটিভ শু",
-                category: "shoes",
-                price: 3990,
-                oldPrice: 4800,
-                badge: "BESTSELLER",
-                sizes: "39, 40, 41, 42, 43",
-                colors: "Dark Brown",
-                stock: 10,
-                rating: 4.9,
-                reviewsCount: 31,
-                images: [
-                    "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=500&auto=format&fit=crop&q=80",
-                    "https://images.unsplash.com/photo-1533867617858-e7d97e0afd8b?w=500&auto=format&fit=crop&q=80"
+                expenses: [
+                    {
+                        id: 'e1',
+                        title: 'মেইন ব্যান্ডউইথ লাইন বিল',
+                        amount: 1200,
+                        date: TODAY.toISOString().split('T')[0]
+                    },
+                    {
+                        id: 'e2',
+                        title: 'অপটিক্যাল ফাইবার ও কানেক্টর',
+                        amount: 350,
+                        date: TODAY.toISOString().split('T')[0]
+                    }
                 ],
-                description: "অফিসিয়াল ও ক্লাসি আউটফিটের জন্য তৈরি আর্টিসানাল হ্যান্ডমেড ফরমাল চামড়ার জুতো।"
-            },
-            {
-                id: 203,
-                name: "রোভিক্স মেটালিক 'R' রয়্যাল কাউহাইড ওয়ালেট",
-                category: "wallets",
-                price: 1450,
-                oldPrice: 1850,
-                badge: "POPULAR",
-                sizes: "Standard",
-                colors: "Black",
-                stock: 25,
-                rating: 5.0,
-                reviewsCount: 88,
-                images: [
-                    "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&auto=format&fit=crop&q=80",
-                    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=80"
-                ],
-                description: "১০০% খাঁটি চামড়ার গোল্ডেন লোগো ওয়ালেট। আরএফআইডি সিকিউরিটি প্রটেকশন সহ।"
-            },
-            {
-                id: 204,
-                name: "এক্সিকিউটিভ ল্যাপটপ ব্যাগ ও ব্রিফকেস",
-                category: "bags",
-                price: 5200,
-                oldPrice: 6200,
-                badge: "NEW",
-                sizes: "15.6 inch",
-                colors: "Brown",
-                stock: 8,
-                rating: 4.8,
-                reviewsCount: 19,
-                images: [
-                    "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&auto=format&fit=crop&q=80",
-                    "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=500&auto=format&fit=crop&q=80"
-                ],
-                description: "১৫.৬ ইঞ্চি ল্যাপটপ এবং ডক্যুমেন্টস সহজে বহনের জন্য এক্সপোর্ট কোয়ালিটি লেদার ব্যাগ।"
-            }
-        ];
+                extraIncome: [] // Tracks payments from customers even if deleted later, or keeps clean monthly ledger
+            };
+        }
 
-        const initialVideos = [
-            {
-                id: 1,
-                title: "Heriken Luxury Long Wallet",
-                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-leather-wallet-41617-large.mp4",
-                thumbnail: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&auto=format&fit=crop&q=80"
-            },
-            {
-                id: 2,
-                title: "Antique Leather Wallet Showcase",
-                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-man-holding-a-leather-wallet-41616-large.mp4",
-                thumbnail: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&auto=format&fit=crop&q=80"
-            },
-            {
-                id: 3,
-                title: "Premium Footwear Unboxing",
-                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-hands-opening-a-package-of-shoes-42998-large.mp4",
-                thumbnail: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=500&auto=format&fit=crop&q=80"
-            }
-        ];
+        let appData = loadData();
 
-        const initialSiteSettings = {
-            adminPassword: "admin123",
-            phone: "01620839283",
-            whatsapp: "8801620839283",
-            email: "support@rovixbd.com",
-            address: "লেভেল ৪, বসুন্ধরা সিটি শপিং মল, ঢাকা",
-            mapUrl: "https://maps.google.com",
-            facebook: "https://facebook.com/rovixbd",
-            instagram: "https://instagram.com/rovixbd",
-            topNotice: "আন্তর্জাতিক মানের ১০০% জেনুইন লেদার ও ফুটওয়্যার",
-            heroTitle: "আপনার ব্যক্তিত্বে যোগ করুন আভিজাত্যের স্পর্শ",
-            heroSub: "\"Walk with Class, Live with Confidence\" — প্রিমিয়াম জেনুইন লেদার শু, ওয়ালেট, বেল্ট ও ব্যাগের বিশাল কালেকশন নিয়ে আপনার পাশে রোভিক্স।",
-            heroImages: [
-                "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=80",
-                "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format&fit=crop&q=80",
-                "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&auto=format&fit=crop&q=80"
-            ]
-        };
-
-        const initialOrders = [
-            {
-                id: "ROVIX-8801",
-                customerName: "মো: আরিয়ান খান",
-                phone: "01712000000",
-                address: "ধানমণ্ডি ৩২, ঢাকা",
-                items: [{ name: "রোভিক্স গোল্ড মেডেলিয়ন প্রিমিয়াম স্নিকার্স", quantity: 1, price: 3450 }],
-                totalAmount: 3520,
-                paymentMethod: "ক্যাশ অন ডেলিভারি",
-                trxId: "",
-                status: "প্রসেসিং",
-                date: "২০২৬-১০-০৭"
-            }
-        ];
-
-        let state = {
-            view: 'store',
-            selectedCategory: 'all',
-            isAdminLoggedIn: false,
-            adminTab: 'dashboard',
-            editingProduct: null,
-            editingVideo: null,
-            categories: JSON.parse(localStorage.getItem('rovix_categories')) || initialCategories,
-            products: JSON.parse(localStorage.getItem('rovix_products')) || initialProducts,
-            videos: JSON.parse(localStorage.getItem('rovix_videos')) || initialVideos,
-            siteSettings: JSON.parse(localStorage.getItem('rovix_settings')) || initialSiteSettings,
-            cart: JSON.parse(localStorage.getItem('rovix_cart')) || [],
-            orders: JSON.parse(localStorage.getItem('rovix_orders')) || initialOrders,
-            shippingFee: 70,
-            activeHeroIndex: 0,
-            productImageIndexes: {}
-        };
-
-        let heroInterval = null;
-
-        function saveState() {
+        function loadData() {
             try {
-                localStorage.setItem('rovix_categories', JSON.stringify(state.categories));
-                localStorage.setItem('rovix_products', JSON.stringify(state.products));
-                localStorage.setItem('rovix_videos', JSON.stringify(state.videos));
-                localStorage.setItem('rovix_settings', JSON.stringify(state.siteSettings));
-                localStorage.setItem('rovix_cart', JSON.stringify(state.cart));
-                localStorage.setItem('rovix_orders', JSON.stringify(state.orders));
-            } catch (e) {
-                console.error("Storage limit reached:", e);
-                showToast("মেমোরি ফুল হয়ে গেছে! ছোট সাইজের ভিডিও বা ছবি দিন।", "error");
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    const initial = getInitialSampleData();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                return JSON.parse(raw);
+            } catch (err) {
+                console.error('Storage error:', err);
+                return getInitialSampleData();
             }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (err) {
+                showToast('ডেটা সংরক্ষণে সমস্যা হয়েছে!', 'error');
+            }
+            refreshUI();
+        }
+
+        // ==========================================
+        // 2. HELPER UTILITIES (BENGALI FORMATTING)
+        // ==========================================
+        function toBengaliNumber(num) {
+            if (num === null || num === undefined) return '০';
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return num.toString().replace(/\d/g, d => bnDigits[d]);
+        }
+
+        function formatCurrency(amount) {
+            const formatted = Number(amount || 0).toLocaleString('en-IN');
+            return '৳ ' + toBengaliNumber(formatted);
+        }
+
+        function formatDateBn(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return toBengaliNumber(dateStr);
+            const day = parseInt(parts[2], 10);
+            const month = BENGALI_MONTHS[parseInt(parts[1], 10) - 1] || '';
+            return `${toBengaliNumber(day)} ${month}`;
         }
 
         function showToast(msg, type = 'success') {
-            const container = document.getElementById('toast-container');
-            if(!container) return;
-            const toast = document.createElement('div');
-            toast.className = `p-4 rounded-xl text-xs font-bold shadow-2xl flex items-center gap-3 transition-all border pointer-events-auto ${type === 'success' ? 'bg-matte-800 text-gold-400 border-gold-500' : 'bg-red-950 text-white border-red-500'}`;
-            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-green-400' : 'fa-triangle-exclamation'} text-base"></i> <span>${msg}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
-        }
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
 
-        function updateDynamicSiteInfo() {
-            const s = state.siteSettings;
-            const noticeEl = document.getElementById('site-top-notice');
-            if(!noticeEl) return;
-
-            noticeEl.innerHTML = `<i class="fa-solid fa-crown text-gold-500 mr-1.5"></i> ${s.topNotice || ''}`;
-            document.getElementById('header-phone-display').innerText = s.phone;
-            document.getElementById('header-phone-link').href = `https://wa.me/${s.whatsapp}`;
-
-            document.getElementById('footer-fb-link').href = s.facebook;
-            document.getElementById('footer-ig-link').href = s.instagram;
-            document.getElementById('footer-wa-link').href = `https://wa.me/${s.whatsapp}`;
-            document.getElementById('footer-address-display').innerText = s.address;
-            document.getElementById('footer-phone-display').innerText = s.phone;
-            document.getElementById('footer-email-display').innerText = s.email;
-            if(document.getElementById('footer-map-link')) document.getElementById('footer-map-link').href = s.mapUrl || '#';
-        }
-
-        function renderCategoryNavs() {
-            const dynamicNav = document.getElementById('dynamic-nav-categories');
-            const mobileNav = document.getElementById('mobile-nav-categories');
-            const footerList = document.getElementById('footer-categories-list');
-            if(!dynamicNav) return;
-
-            let navHtml = `<button onclick="switchCategory('all')" class="hover:text-gold-400 transition ${state.selectedCategory === 'all' ? 'text-gold-400 font-bold border-b-2 border-gold-500 pb-1' : ''}">সকল পণ্য</button>`;
-            let mobileHtml = `<button onclick="switchCategory('all'); toggleMobileMenu();" class="text-left py-1 text-gold-400">সকল পণ্য</button>`;
-            let footerHtml = '';
-
-            state.categories.forEach(cat => {
-                navHtml += `<button onclick="switchCategory('${cat.id}')" class="hover:text-gold-400 transition ${state.selectedCategory === cat.id ? 'text-gold-400 font-bold border-b-2 border-gold-500 pb-1' : ''}">${cat.name}</button>`;
-                mobileHtml += `<button onclick="switchCategory('${cat.id}'); toggleMobileMenu();" class="text-left py-1 hover:text-gold-400">${cat.name}</button>`;
-                footerHtml += `<li><a href="#" onclick="switchCategory('${cat.id}')" class="hover:text-gold-400">${cat.name}</a></li>`;
-            });
-
-            dynamicNav.innerHTML = navHtml;
-            mobileNav.innerHTML = mobileHtml;
-            footerList.innerHTML = footerHtml;
-        }
-
-        function switchCategory(catId) {
-            state.selectedCategory = catId;
-            state.view = 'store';
-            const footer = document.getElementById('store-footer');
-            if(footer) footer.classList.remove('hidden');
-            renderStorefront();
-            renderCategoryNavs();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function startHeroSlider() {
-            if (heroInterval) clearInterval(heroInterval);
-            heroInterval = setInterval(() => {
-                const images = state.siteSettings.heroImages || [state.siteSettings.heroImage];
-                if (images.length > 1) {
-                    state.activeHeroIndex = (state.activeHeroIndex + 1) % images.length;
-                    const imgEl = document.getElementById('hero-slider-img');
-                    if (imgEl) {
-                        imgEl.src = images[state.activeHeroIndex];
-                        updateHeroDots(images.length);
-                    }
-                }
-            }, 4000);
-        }
-
-        function setHeroSlide(index) {
-            state.activeHeroIndex = index;
-            const images = state.siteSettings.heroImages || [state.siteSettings.heroImage];
-            const imgEl = document.getElementById('hero-slider-img');
-            if (imgEl) imgEl.src = images[index];
-            updateHeroDots(images.length);
-            startHeroSlider();
-        }
-
-        function updateHeroDots(total) {
-            const dotsContainer = document.getElementById('hero-dots');
-            if (!dotsContainer) return;
-            let dotsHtml = '';
-            for (let i = 0; i < total; i++) {
-                dotsHtml += `<button onclick="setHeroSlide(${i})" class="w-3 h-3 rounded-full transition ${state.activeHeroIndex === i ? 'bg-gold-500 w-6' : 'bg-stone-500/60 hover:bg-stone-400'}"></button>`;
-            }
-            dotsContainer.innerHTML = dotsHtml;
-        }
-
-        function nextProductImage(productId, totalImages, event) {
-            event.stopPropagation();
-            if (!state.productImageIndexes[productId]) state.productImageIndexes[productId] = 0;
-            state.productImageIndexes[productId] = (state.productImageIndexes[productId] + 1) % totalImages;
-            updateProductCardImage(productId);
-        }
-
-        function prevProductImage(productId, totalImages, event) {
-            event.stopPropagation();
-            if (!state.productImageIndexes[productId]) state.productImageIndexes[productId] = 0;
-            state.productImageIndexes[productId] = (state.productImageIndexes[productId] - 1 + totalImages) % totalImages;
-            updateProductCardImage(productId);
-        }
-
-        function updateProductCardImage(productId) {
-            const imgContainer = document.getElementById(`prod-img-${productId}`);
-            const dotsContainer = document.getElementById(`prod-dots-${productId}`);
-            const prod = state.products.find(p => p.id === productId);
-            if (!prod) return;
-
-            const images = prod.images && prod.images.length > 0 ? prod.images : [prod.image];
-            const currentIndex = state.productImageIndexes[productId] || 0;
-
-            if (imgContainer) imgContainer.src = images[currentIndex];
-            if (dotsContainer && images.length > 1) {
-                let dotsHtml = '';
-                for (let i = 0; i < images.length; i++) {
-                    dotsHtml += `<span class="h-1 rounded-full transition ${currentIndex === i ? 'bg-gold-500 w-3' : 'bg-white/50 w-1.5'}"></span>`;
-                }
-                dotsContainer.innerHTML = dotsHtml;
-            }
-        }
-
-        function renderStorefront() {
-            updateDynamicSiteInfo();
-            const main = document.getElementById('main-container');
-            if(!main) return;
-
-            if (state.view === 'admin') {
-                renderAdminView();
-                return;
+            toastMsg.textContent = msg;
+            if (type === 'error') {
+                toastIcon.className = 'w-8 h-8 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0';
+                toastIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else {
+                toastIcon.className = 'w-8 h-8 rounded-full bg-emeraldGlow/20 text-emeraldGlow flex items-center justify-center shrink-0';
+                toastIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
             }
 
-            let filtered = state.products;
-            if (state.selectedCategory !== 'all') {
-                filtered = state.products.filter(p => p.category === state.selectedCategory);
-            }
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
 
-            let html = '';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
 
-            if (state.selectedCategory === 'all') {
-                const heroImgs = state.siteSettings.heroImages && state.siteSettings.heroImages.length > 0 ? state.siteSettings.heroImages : [state.siteSettings.heroImage];
-                if (state.activeHeroIndex >= heroImgs.length) state.activeHeroIndex = 0;
+        // ==========================================
+        // 3. CORE BUSINESS LOGIC (AUTO DUE & STATS)
+        // ==========================================
+        // Determines if a customer belongs in the Auto Due List right now:
+        // Active customer + Not paid for current month + Current day >= scheduled dueDay
+        function getAutoDueCustomers() {
+            return appData.customers.filter(c => {
+                if (c.status !== 'active') return false;
+                if (c.paidMonth === CURRENT_MONTH_KEY) return false;
+                return CURRENT_DAY >= Number(c.dueDay);
+            }).sort((a, b) => Number(a.dueDay) - Number(b.dueDay));
+        }
 
-                html += `
-                <section class="relative bg-gradient-to-b from-matte-900 via-matte-800 to-matte-900 border-b border-gold-500/20 py-12 md:py-20 overflow-hidden">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                        <div class="space-y-6 text-center md:text-left">
-                            <span class="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 text-gold-400 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">
-                                <i class="fa-solid fa-crown"></i> ROVIX OFFICIAL FOOTWEAR & GOODS
-                            </span>
-                            <h1 class="text-3xl sm:text-5xl font-extrabold font-serif leading-tight text-white">
-                                ${state.siteSettings.heroTitle}
-                            </h1>
-                            <p class="text-stone-400 text-sm sm:text-base leading-relaxed">
-                                ${state.siteSettings.heroSub}
-                            </p>
-                            <div class="flex flex-wrap gap-4 justify-center md:justify-start">
-                                <button onclick="switchCategory('shoes')" class="gold-gradient-bg text-matte-900 font-extrabold px-8 py-3.5 rounded-xl shadow-xl shadow-gold-500/10 hover:opacity-90 transition">
-                                    জুতো কালেকশন দেখুন <i class="fa-solid fa-arrow-right ml-2"></i>
-                                </button>
-                                <a href="https://wa.me/${state.siteSettings.whatsapp}" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2">
-                                    <i class="fa-brands fa-whatsapp text-lg"></i> সরাসরি কথা বলুন
-                                </a>
-                            </div>
-                        </div>
+        function calculateDashboardStats() {
+            const activeCustomers = appData.customers.filter(c => c.status === 'active');
+            
+            // Income = Sum of bills from customers who paid this month
+            const totalIncome = appData.customers
+                .filter(c => c.paidMonth === CURRENT_MONTH_KEY)
+                .reduce((sum, c) => sum + Number(c.bill || 0), 0);
 
-                        <div class="relative flex flex-col items-center justify-center">
-                            <div class="w-80 sm:w-96 h-80 sm:h-96 rounded-3xl bg-matte-800 border-2 border-gold-500/40 p-3 shadow-2xl relative group overflow-hidden">
-                                <img id="hero-slider-img" src="${heroImgs[state.activeHeroIndex]}" loading="lazy" class="w-full h-full object-cover rounded-2xl transition duration-500">
-                                <div class="absolute bottom-6 left-6 right-6 bg-matte-900/90 backdrop-blur p-4 rounded-xl border border-gold-500/30">
-                                    <span class="text-gold-400 font-serif font-bold text-xs uppercase block">হট সেলস অফার</span>
-                                    <h4 class="text-white font-bold text-sm">রোভিক্স রয়েল ফুটওয়্যার ও লেদার গুডস</h4>
-                                    <p class="text-gold-300 font-extrabold text-xs">প্রিমিয়াম জেনুইন লেদার</p>
-                                </div>
-                            </div>
-                            <div id="hero-dots" class="flex items-center gap-2 mt-4"></div>
-                        </div>
-                    </div>
-                </section>
+            // Expense = Sum of all recorded expenses
+            const totalExpense = appData.expenses
+                .reduce((sum, e) => sum + Number(e.amount || 0), 0);
 
-                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-b border-stone-800/80">
-                    <h3 class="text-lg font-serif font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-layer-group text-gold-500 text-sm"></i> পপুলার ক্যাটাগরি
-                    </h3>
-                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
-                        ${state.categories.map(c => `
-                            <button onclick="switchCategory('${c.id}')" class="bg-matte-800 hover:bg-matte-700 border border-gold-500/20 hover:border-gold-500/50 rounded-xl p-3 flex flex-col items-center justify-center text-center aspect-square transition shadow-md group">
-                                <i class="fa-solid ${c.icon || 'fa-box'} text-gold-400 text-xl group-hover:scale-110 transition duration-300 mb-1.5"></i>
-                                <span class="text-[11px] font-bold text-stone-200 line-clamp-1">${c.name}</span>
-                            </button>
-                        `).join('')}
-                    </div>
-                </section>
-                `;
-                
-                startHeroSlider();
-            }
+            // Net Profit = Income - Expense
+            const netProfit = totalIncome - totalExpense;
 
-            html += `
-            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <div class="flex justify-between items-end mb-6 border-b border-stone-800 pb-4">
-                    <div>
-                        <span class="text-gold-400 font-bold text-xs uppercase tracking-widest block mb-1">অরিজিনাল লেদার কালেকশন</span>
-                        <h2 class="text-xl sm:text-3xl font-extrabold font-serif text-white">
-                            ${state.selectedCategory === 'all' ? 'সকল প্রিমিয়াম পণ্য' : state.categories.find(c => c.id === state.selectedCategory)?.name || 'পণ্যসমূহ'}
-                        </h2>
-                    </div>
-                    <span class="text-stone-400 text-xs">${filtered.length} টি পণ্য পাওয়া গেছে</span>
-                </div>
+            // Due List & Total Due Amount (includes all overdue/due-today active customers)
+            const dueCustomers = getAutoDueCustomers();
+            const totalDueAmount = dueCustomers.reduce((sum, c) => sum + Number(c.bill || 0), 0);
 
-                <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+            return {
+                activeCount: activeCustomers.length,
+                totalIncome,
+                totalExpense,
+                netProfit,
+                dueCustomers,
+                totalDueAmount
+            };
+        }
+
+        // ==========================================
+        // 4. UI RENDERING & TAB SWITCHING
+        // ==========================================
+        function switchTab(tabName) {
+            activeTab = tabName;
+            searchQuery = '';
+            refreshUI();
+        }
+
+        function updateActionBoxHighlights() {
+            const btnCust = document.getElementById('boxBtnCustomers');
+            const btnExp = document.getElementById('boxBtnExpenses');
+            const btnDue = document.getElementById('boxBtnDues');
+
+            const baseClass = "group relative flex flex-col items-center justify-center p-3 rounded-[2rem] bg-gradient-to-b from-slate-800/90 to-navycard active:scale-95 transition-all duration-200 aspect-square";
+
+            btnCust.className = `${baseClass} ${activeTab === 'customers' ? 'border-2 border-sky-400 shadow-blue-glow scale-[1.03]' : 'border border-white/10 opacity-85 hover:opacity-100'}`;
+            btnExp.className = `${baseClass} ${activeTab === 'expenses' ? 'border-2 border-goldAccent shadow-gold-glow scale-[1.03]' : 'border border-white/10 opacity-85 hover:opacity-100'}`;
+            btnDue.className = `${baseClass} ${activeTab === 'dues' ? 'border-2 border-rose-500 shadow-rose-glow scale-[1.03]' : 'border border-white/10 opacity-85 hover:opacity-100'}`;
+        }
+
+        function refreshUI() {
+            // Update Header Date Badge
+            document.getElementById('currentMonthBadge').innerHTML = `
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldGlow inline-block animate-ping"></span>
+                <span>${CURRENT_MONTH_LABEL} • আজ ${toBengaliNumber(CURRENT_DAY)} তারিখ</span>
             `;
 
-            if (filtered.length === 0) {
-                html += `
-                <div class="col-span-full text-center py-12 text-stone-500">
-                    <i class="fa-solid fa-box-open text-4xl mb-3 text-gold-500/40"></i>
-                    <p class="text-sm font-semibold">এই ক্যাটাগরিতে বর্তমানে কোনো পণ্য নেই।</p>
-                </div>
+            // Calculate & Update Dashboard Cards
+            const stats = calculateDashboardStats();
+
+            document.getElementById('statNetProfit').textContent = toBengaliNumber(stats.netProfit.toLocaleString('en-IN'));
+            document.getElementById('statNetProfit').className = `text-3xl sm:text-4xl font-bold tracking-tight ${stats.netProfit < 0 ? 'text-rose-400' : 'text-white'}`;
+
+            document.getElementById('statTotalIncome').textContent = formatCurrency(stats.totalIncome);
+            document.getElementById('statTotalExpense').textContent = formatCurrency(stats.totalExpense);
+            document.getElementById('statTotalCustomers').textContent = `${toBengaliNumber(stats.activeCount)} জন`;
+            document.getElementById('statTotalDue').textContent = formatCurrency(stats.totalDueAmount);
+
+            // Profit ratio text
+            const marginText = document.getElementById('profitMarginText');
+            if (stats.totalIncome === 0 && stats.totalExpense === 0) {
+                marginText.textContent = 'হিসাব শুরু করুন';
+                marginText.className = 'font-semibold text-gray-400';
+            } else if (stats.netProfit >= 0) {
+                const pct = stats.totalIncome > 0 ? Math.round((stats.netProfit / stats.totalIncome) * 100) : 0;
+                marginText.textContent = `${toBengaliNumber(pct)}% নিট লাভ`;
+                marginText.className = 'font-semibold text-emeraldGlow';
+            } else {
+                marginText.textContent = 'খরচ আয়ের চেয়ে বেশি';
+                marginText.className = 'font-semibold text-rose-400';
+            }
+
+            // Update Badges on the 3 Circular Boxes
+            document.getElementById('badgeCustomerCount').textContent = `${toBengaliNumber(appData.customers.length)} জন`;
+            document.getElementById('badgeExpenseCount').textContent = `${toBengaliNumber(appData.expenses.length)} টি`;
+            
+            const dueCount = stats.dueCustomers.length;
+            const dueBadge = document.getElementById('dueAlertBadge');
+            dueBadge.textContent = toBengaliNumber(dueCount);
+            if (dueCount === 0) {
+                dueBadge.className = 'absolute -top-1.5 -right-1.5 min-w-[26px] h-[26px] px-1.5 rounded-full bg-emeraldGlow text-obsidian text-xs font-bold flex items-center justify-center border-2 border-obsidian';
+                document.getElementById('badgeDueSub').textContent = 'সব পরিশোধিত';
+                document.getElementById('badgeDueSub').className = 'mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emeraldGlow/20 text-emeraldGlow';
+            } else {
+                dueBadge.className = 'absolute -top-1.5 -right-1.5 min-w-[26px] h-[26px] px-1.5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center border-2 border-obsidian shadow-rose-glow animate-pulse-slow';
+                document.getElementById('badgeDueSub').textContent = `${toBengaliNumber(dueCount)} জন বাকি`;
+                document.getElementById('badgeDueSub').className = 'mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300';
+            }
+
+            updateActionBoxHighlights();
+            renderWorkspace(stats);
+        }
+
+        function renderWorkspace(stats) {
+            const container = document.getElementById('workspaceContainer');
+            container.classList.remove('animate-slide-up');
+            void container.offsetWidth; // trigger reflow for smooth animation
+            container.classList.add('animate-slide-up');
+
+            if (activeTab === 'dues') {
+                renderDueListView(container, stats.dueCustomers);
+            } else if (activeTab === 'customers') {
+                renderCustomersView(container);
+            } else if (activeTab === 'expenses') {
+                renderExpensesView(container);
+            }
+        }
+
+        // ==========================================
+        // 5. VIEW 1: AUTO DUE LIST (বকেয়া তালিকা)
+        // ==========================================
+        function renderDueListView(container, dueCustomers) {
+            let cardsHtml = '';
+
+            if (dueCustomers.length === 0) {
+                cardsHtml = `
+                    <div class="bg-navycard/80 border border-emeraldGlow/25 rounded-3xl p-8 text-center">
+                        <div class="w-16 h-16 rounded-full bg-emeraldGlow/15 text-emeraldGlow flex items-center justify-center mx-auto mb-3 text-2xl">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-white mb-1">কোনো বকেয়া নেই!</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            নির্ধারিত তারিখ অনুযায়ী বর্তমান মাসের সকল বকেয়া বিল পরিশোধ হয়ে গেছে। নতুন কারো নির্ধারিত তারিখ পার হলে এখানে অটোমেটিক চলে আসবে।
+                        </p>
+                    </div>
                 `;
             } else {
-                filtered.forEach(p => {
-                    const sizesArr = p.sizes ? p.sizes.split(',').map(s => s.trim()) : [];
-                    const pImages = p.images && p.images.length > 0 ? p.images : [p.image];
-                    const currentImgIdx = state.productImageIndexes[p.id] || 0;
-                    const badgeText = p.badge || (p.oldPrice ? 'BESTSELLER' : 'POPULAR');
+                cardsHtml = dueCustomers.map(cust => {
+                    const daysOverdue = CURRENT_DAY - Number(cust.dueDay);
+                    const overdueLabel = daysOverdue === 0
+                        ? 'আজই শেষ তারিখ'
+                        : `${toBengaliNumber(daysOverdue)} দিন পার হয়েছে`;
 
-                    html += `
-                    <div class="bg-matte-800 rounded-xl sm:rounded-2xl border border-gold-500/20 overflow-hidden shadow-xl hover:border-gold-500/50 transition duration-300 flex flex-col justify-between group">
-                        <div>
-                            <div class="relative aspect-square overflow-hidden bg-matte-900">
-                                <img id="prod-img-${p.id}" src="${pImages[currentImgIdx]}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                <span class="absolute top-2 left-2 bg-gradient-to-r from-blue-900 to-indigo-900 text-white text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded shadow uppercase tracking-wider border border-blue-500/30">
-                                    ${badgeText}
-                                </span>
-                                <span class="absolute top-2 right-2 bg-matte-900/90 text-gold-400 text-[10px] sm:text-xs font-bold px-2 py-0.5 sm:py-1 rounded-full border border-gold-500/30">
-                                    <i class="fa-solid fa-star text-gold-400 text-[9px]"></i> ${p.rating}
-                                </span>
-                                ${pImages.length > 1 ? `
-                                    <button onclick="prevProductImage(${p.id}, ${pImages.length}, event)" class="absolute left-1 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black text-white w-7 h-7 rounded-full flex items-center justify-center text-xs opacity-70 group-hover:opacity-100 transition">
-                                        <i class="fa-solid fa-chevron-left"></i>
-                                    </button>
-                                    <button onclick="nextProductImage(${p.id}, ${pImages.length}, event)" class="absolute right-1 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black text-white w-7 h-7 rounded-full flex items-center justify-center text-xs opacity-70 group-hover:opacity-100 transition">
-                                        <i class="fa-solid fa-chevron-right"></i>
-                                    </button>
-                                    <div id="prod-dots-${p.id}" class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-black/40 px-2 py-0.5 rounded-full backdrop-blur-sm">
-                                        ${pImages.map((_, i) => `<span class="h-1 rounded-full transition ${currentImgIdx === i ? 'bg-gold-500 w-3' : 'bg-white/50 w-1.5'}"></span>`).join('')}
+                    return `
+                        <div id="due-card-${cust.id}" class="bg-gradient-to-r from-navycard to-[#1a1625] border border-rose-500/30 rounded-2xl p-4 shadow-md transition-all duration-300">
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center font-bold text-base shrink-0">
+                                        ${cust.name.charAt(0)}
                                     </div>
-                                ` : ''}
-                            </div>
-
-                            <div class="p-3 sm:p-5 space-y-1.5">
-                                <span class="text-[9px] sm:text-[10px] font-bold text-gold-400 uppercase tracking-widest block">
-                                    ${state.categories.find(c => c.id === p.category)?.name || p.category}
-                                </span>
-                                <h3 class="font-bold text-white text-xs sm:text-base leading-snug line-clamp-2">${p.name}</h3>
-                                <p class="text-[11px] sm:text-xs text-stone-400 line-clamp-2 hidden sm:block">${p.description}</p>
-                                
-                                ${sizesArr.length > 0 ? `
-                                    <div class="pt-1">
-                                        <div class="flex flex-wrap gap-1">
-                                            ${sizesArr.slice(0, 3).map(sz => `<span class="text-[9px] sm:text-[10px] bg-matte-900 border border-stone-700 px-1.5 py-0.5 rounded text-stone-300 font-mono">${sz}</span>`).join('')}
-                                            ${sizesArr.length > 3 ? `<span class="text-[9px] text-stone-500 font-bold">+${sizesArr.length - 3}</span>` : ''}
-                                        </div>
+                                    <div>
+                                        <h4 class="text-base font-bold text-white leading-snug">${escapeHtml(cust.name)}</h4>
+                                        <p class="text-xs text-gray-400 flex items-center gap-2 mt-0.5">
+                                            <span><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i>${escapeHtml(cust.address)}</span>
+                                        </p>
                                     </div>
-                                ` : ''}
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="text-base font-bold text-goldAccent block">${formatCurrency(cust.bill)}</span>
+                                    <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 mt-0.5">
+                                        ${overdueLabel}
+                                    </span>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="p-3 sm:p-5 pt-0 space-y-2">
-                            <div class="flex items-baseline gap-1.5">
-                                <span class="text-base sm:text-xl font-black text-white">৳${p.price.toLocaleString('bn-BD')}</span>
-                                ${p.oldPrice ? `<span class="text-[10px] sm:text-xs text-stone-500 line-through">৳${p.oldPrice.toLocaleString('bn-BD')}</span>` : ''}
-                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-white/10 gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openCustomerModal('${cust.id}')" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-amber-300 border border-white/10" title="গ্রাহকের তথ্য এডিট করুন">
+                                        <i class="fa-solid fa-pen-to-square text-xs"></i>
+                                    </button>
+                                    <a href="tel:${cust.phone}" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-sky-400 border border-white/10" title="কল করুন">
+                                        <i class="fa-solid fa-phone text-xs"></i>
+                                    </a>
+                                    <button onclick="openWaCardsModal('${cust.id}')" class="px-2.5 h-9 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 flex items-center justify-center gap-1 text-emeraldGlow border border-emeraldGlow/30 text-xs font-semibold" title="হোয়াটসঅ্যাপ মেসেজ কার্ড পাঠান">
+                                        <i class="fa-brands fa-whatsapp text-sm"></i> কার্ড
+                                    </button>
+                                    <span class="text-[11px] text-gray-400 ml-1">তারিখ: ${toBengaliNumber(cust.dueDay)}</span>
+                                </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                <button onclick="quickOrder(${p.id})" class="gold-gradient-bg text-matte-900 py-2 rounded-lg font-black text-xs transition flex items-center justify-center gap-1 shadow-md uppercase tracking-wider">
-                                    <i class="fa-solid fa-bolt text-xs"></i> Order Now
-                                </button>
-                                <button onclick="addToCart(${p.id})" class="bg-matte-700 hover:bg-matte-600 text-gold-400 border border-gold-500/30 py-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1">
-                                    <i class="fa-solid fa-cart-plus"></i> কার্ট
+                                <!-- Pay Due Button: Marks paid & automatically removes from this box -->
+                                <button onclick="payCustomerBill('${cust.id}')"
+                                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-emeraldGlow to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-obsidian text-xs font-bold shadow-emerald-glow active:scale-95 transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-check-double"></i> বকেয়া পরিশোধ
                                 </button>
                             </div>
                         </div>
-                    </div>
                     `;
-                });
+                }).join('');
             }
 
-            html += `
-                </div>
-            </section>
-            `;
-
-            html += `
-            <section class="bg-gradient-to-b from-matte-900 via-matte-800 to-matte-900 py-14 border-t border-b border-gold-500/20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="text-center mb-10 space-y-2">
-                        <span class="text-gold-400 font-serif text-xs uppercase tracking-widest font-bold">Watch & Shop</span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold font-serif text-white">দেখুন, পছন্দ করুন, অর্ডার করুন</h2>
-                        <div class="w-16 h-0.5 bg-gold-500 mx-auto"></div>
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <div>
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+                            বকেয়া তালিকা (অটো আপডেট)
+                        </h3>
+                        <p class="text-[11px] text-gray-400">পরিশোধ করলেই নাম অটোমেটিক এখান থেকে সরে যাবে</p>
                     </div>
-
-                    <div class="flex overflow-x-auto gap-5 pb-6 custom-scrollbar snap-x">
-                        ${state.videos.map(v => `
-                            <div class="min-w-[240px] sm:min-w-[280px] bg-matte-900 rounded-2xl border border-gold-500/30 overflow-hidden shadow-2xl snap-center flex flex-col justify-between group relative">
-                                <div class="relative aspect-[9/16] bg-black overflow-hidden">
-                                    <video src="${v.videoUrl}" poster="${v.thumbnail}" autoplay loop muted playsinline class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></video>
-                                    <div class="absolute top-3 left-3 bg-matte-900/80 backdrop-blur px-2.5 py-1 rounded-full border border-gold-500/30 flex items-center gap-1.5">
-                                        <div class="w-4 h-4 rounded-full bg-gold-500 text-matte-900 font-bold text-[9px] flex items-center justify-center">R</div>
-                                        <span class="text-[10px] font-bold text-white tracking-wider">ROVIX</span>
-                                    </div>
-                                    <div class="absolute bottom-4 left-4 right-4 bg-matte-900/90 backdrop-blur p-3 rounded-xl border border-gold-500/30 space-y-2">
-                                        <h4 class="text-white font-bold text-xs line-clamp-1">${v.title}</h4>
-                                        <button onclick="switchCategory('all')" class="w-full gold-gradient-bg text-matte-900 py-1.5 rounded-lg font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1">
-                                            <span>দেখুন</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                        মোট: ${toBengaliNumber(dueCustomers.length)} জন
+                    </span>
                 </div>
-            </section>
+                <div class="space-y-3">
+                    ${cardsHtml}
+                </div>
             `;
-
-            main.innerHTML = html;
-            renderCategoryNavs();
-            updateCartBadge();
         }
 
-        function addToCart(productId) {
-            const prod = state.products.find(p => p.id === productId);
-            if (!prod) return;
+        // ==========================================
+        // 6. VIEW 2: CUSTOMER INFO (গ্রাহকের তথ্য)
+        // ==========================================
+        function renderCustomersView(container) {
+            const filtered = appData.customers.filter(c =>
+                c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                c.phone.includes(searchQuery) ||
+                c.address.toLowerCase().includes(searchQuery.toLowerCase())
+            );
 
-            const existing = state.cart.find(i => i.id === productId);
-            if (existing) {
-                existing.quantity += 1;
-            } else {
-                state.cart.push({ ...prod, quantity: 1, image: prod.images ? prod.images[0] : prod.image });
-            }
-
-            saveState();
-            updateCartBadge();
-            renderCartItems();
-            showToast(`"${prod.name}" কার্টে যুক্ত হয়েছে!`);
-        }
-
-        function quickOrder(productId) {
-            const prod = state.products.find(p => p.id === productId);
-            if (!prod) return;
-
-            state.cart = [{ ...prod, quantity: 1, image: prod.images ? prod.images[0] : prod.image }];
-            saveState();
-            updateCartBadge();
-            renderCartItems();
-            openCheckoutModal();
-        }
-
-        function updateCartBadge() {
-            const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
-            const badge = document.getElementById('cart-badge');
-            if(badge) badge.innerText = count;
-        }
-
-        function toggleCartDrawer() {
-            const drawer = document.getElementById('cart-drawer');
-            drawer.classList.toggle('hidden');
-            if (!drawer.classList.contains('hidden')) {
-                renderCartItems();
-            }
-        }
-
-        function updateQuantity(productId, delta) {
-            const item = state.cart.find(i => i.id === productId);
-            if (!item) return;
-
-            item.quantity += delta;
-            if (item.quantity <= 0) {
-                state.cart = state.cart.filter(i => i.id !== productId);
-            }
-
-            saveState();
-            updateCartBadge();
-            renderCartItems();
-        }
-
-        function renderCartItems() {
-            const container = document.getElementById('cart-items-container');
-            if(!container) return;
-
-            if (state.cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12 text-stone-500">
-                        <i class="fa-solid fa-bag-shopping text-5xl mb-3 text-gold-500/20"></i>
-                        <p class="text-sm font-semibold">আপনার ব্যাগটি খালি</p>
+            let listHtml = '';
+            if (filtered.length === 0) {
+                listHtml = `
+                    <div class="bg-navycard/70 border border-white/10 rounded-3xl p-8 text-center">
+                        <p class="text-sm text-gray-400">কোনো গ্রাহক পাওয়া যায়নি।</p>
                     </div>
                 `;
-                document.getElementById('cart-subtotal').innerText = '৳০';
-                document.getElementById('cart-grandtotal').innerText = '৳০';
-                return;
+            } else {
+                listHtml = filtered.map(cust => {
+                    const isPaid = cust.paidMonth === CURRENT_MONTH_KEY;
+                    const isOverdue = !isPaid && cust.status === 'active' && CURRENT_DAY >= Number(cust.dueDay);
+
+                    let statusBadge = '';
+                    if (cust.status !== 'active') {
+                        statusBadge = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-700 text-gray-300">সংযোগ বন্ধ</span>`;
+                    } else if (isPaid) {
+                        statusBadge = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emeraldGlow/20 text-emeraldGlow border border-emeraldGlow/30"><i class="fa-solid fa-check mr-1"></i>পরিশোধিত</span>`;
+                    } else if (isOverdue) {
+                        statusBadge = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30"><i class="fa-solid fa-circle-exclamation mr-1"></i>বকেয়া (${toBengaliNumber(cust.dueDay)} তাং)</span>`;
+                    } else {
+                        statusBadge = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">আসন্ন (${toBengaliNumber(cust.dueDay)} তাং)</span>`;
+                    }
+
+                    return `
+                        <div class="bg-navycard/90 border border-white/10 rounded-2xl p-4 shadow-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h4 class="text-base font-bold text-white">${escapeHtml(cust.name)}</h4>
+                                        ${statusBadge}
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1">
+                                        <i class="fa-solid fa-phone text-sky-400 mr-1"></i>${escapeHtml(cust.phone)} • 
+                                        <i class="fa-solid fa-house text-goldAccent ml-1 mr-1"></i>${escapeHtml(cust.address)}
+                                    </p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="text-base font-bold text-goldLight">${formatCurrency(cust.bill)}</span>
+                                    <span class="block text-[10px] text-gray-400">প্রতি মাস ${toBengaliNumber(cust.dueDay)} তারিখ</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/10 gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openCustomerModal('${cust.id}')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-semibold border border-sky-500/30 flex items-center gap-1.5 transition" title="গ্রাহকের তথ্য এডিট করুন">
+                                        <i class="fa-solid fa-pen-to-square"></i> এডিট
+                                    </button>
+                                    <button onclick="deleteCustomer('${cust.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs border border-rose-500/20" title="মুছে ফেলুন">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                    <button onclick="openWaCardsModal('${cust.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emeraldGlow text-xs font-semibold border border-emeraldGlow/30 flex items-center gap-1 transition" title="হোয়াটসঅ্যাপ ৩টি মেসেজ কার্ড">
+                                        <i class="fa-brands fa-whatsapp"></i> কার্ড
+                                    </button>
+                                </div>
+
+                                ${isPaid ? `
+                                    <button onclick="toggleCustomerUnpaid('${cust.id}')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-medium border border-white/10">
+                                        <i class="fa-solid fa-rotate-left mr-1"></i> আনপেইড করুন
+                                    </button>
+                                ` : `
+                                    <button onclick="payCustomerBill('${cust.id}')" class="px-3.5 py-1.5 rounded-xl bg-emeraldGlow text-obsidian text-xs font-bold shadow-sm active:scale-95 transition">
+                                        <i class="fa-solid fa-check mr-1"></i> বিল পরিশোধ করুন
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             }
 
-            let html = '';
-            let subtotal = 0;
-            let whatsappDetails = "হ্যালো ROVIX, আমি নিচে দেওয়া প্রোডাক্টগুলো অর্ডার করতে চাই:\n\n";
-
-            state.cart.forEach(item => {
-                const total = item.price * item.quantity;
-                subtotal += total;
-                whatsappDetails += `• ${item.name} x ${item.quantity} = ৳${total}\n`;
-
-                html += `
-                <div class="flex items-center gap-3 p-3 bg-matte-900 rounded-xl border border-stone-800">
-                    <img src="${item.image}" loading="lazy" class="w-14 h-14 object-cover rounded-lg">
-                    <div class="flex-1 min-w-0">
-                        <h5 class="font-bold text-white text-xs truncate">${item.name}</h5>
-                        <p class="text-xs text-gold-400 font-bold mt-0.5">৳${item.price.toLocaleString('bn-BD')}</p>
-                        <div class="flex items-center gap-2 mt-2">
-                            <button onclick="updateQuantity(${item.id}, -1)" class="w-5 h-5 rounded bg-matte-700 text-xs font-bold text-white flex items-center justify-center">-</button>
-                            <span class="text-xs font-bold px-1">${item.quantity}</span>
-                            <button onclick="updateQuantity(${item.id}, 1)" class="w-5 h-5 rounded bg-matte-700 text-xs font-bold text-white flex items-center justify-center">+</button>
-                        </div>
-                    </div>
-                    <button onclick="updateQuantity(${item.id}, -${item.quantity})" class="text-stone-500 hover:text-red-400 p-2">
-                        <i class="fa-solid fa-trash-can text-xs"></i>
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-users text-sky-400"></i> গ্রাহকের তথ্য তালিকা
+                    </h3>
+                    <button onclick="openCustomerModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 text-obsidian text-xs font-bold shadow-blue-glow active:scale-95 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> নতুন গ্রাহক
                     </button>
                 </div>
-                `;
-            });
 
-            container.innerHTML = html;
-            const grandTotal = subtotal + state.shippingFee;
-            whatsappDetails += `\nসর্বমোট (ডেলিভারি চার্জ সহ): ৳${grandTotal}`;
+                <!-- Search Bar -->
+                <div class="relative mb-3">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                    <input type="text" value="${escapeHtml(searchQuery)}" oninput="handleSearch(this.value)"
+                        placeholder="নাম, মোবাইল বা রুম নম্বর দিয়ে খুঁজুন..."
+                        class="w-full bg-navycard border border-white/15 rounded-2xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-sky-400">
+                </div>
 
-            document.getElementById('cart-subtotal').innerText = `৳${subtotal.toLocaleString('bn-BD')}`;
-            document.getElementById('cart-shipping').innerText = `৳${state.shippingFee.toLocaleString('bn-BD')}`;
-            document.getElementById('cart-grandtotal').innerText = `৳${grandTotal.toLocaleString('bn-BD')}`;
-
-            document.getElementById('whatsapp-cart-link').href = `https://wa.me/${state.siteSettings.whatsapp}?text=${encodeURIComponent(whatsappDetails)}`;
-        }
-
-        function openCheckoutModal() {
-            if (state.cart.length === 0) {
-                showToast("অর্ডার করতে কার্টে আগে পণ্য যোগ করুন!", 'error');
-                return;
-            }
-            const drawer = document.getElementById('cart-drawer');
-            if(!drawer.classList.contains('hidden')) toggleCartDrawer();
-            
-            updateShippingFee();
-            togglePaymentInstructions();
-            document.getElementById('checkout-modal').classList.remove('hidden');
-        }
-
-        function closeCheckoutModal() {
-            document.getElementById('checkout-modal').classList.add('hidden');
-        }
-
-        function togglePaymentInstructions() {
-            const method = document.getElementById('cust-payment-method').value;
-            const inst = document.getElementById('payment-instructions');
-            const numText = document.getElementById('pay-number-text');
-
-            if (method === 'cod') {
-                inst.classList.add('hidden');
-            } else {
-                inst.classList.remove('hidden');
-                if (method === 'bkash') numText.innerText = `বিকাশ সেন্ড মানি (পার্সোনাল): ${state.siteSettings.phone}`;
-                else if (method === 'nagad') numText.innerText = `নগদ সেন্ড মানি (পার্সোনাল): ${state.siteSettings.phone}`;
-                else if (method === 'rocket') numText.innerText = `রকেট সেন্ড মানি (পার্সোনাল): ${state.siteSettings.phone}`;
-                else if (method === 'bank') numText.innerText = `ব্যাংক অ্যাকাউন্ট বিস্তারিত জানতে ডাইরেক্ট কল করুন: ${state.siteSettings.phone}`;
-            }
-        }
-
-        function updateShippingFee() {
-            const city = document.getElementById('cust-city').value;
-            state.shippingFee = city === 'dhaka' ? 70 : 130;
-
-            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            const grandTotal = subtotal + state.shippingFee;
-
-            document.getElementById('chk-subtotal').innerText = `৳${subtotal.toLocaleString('bn-BD')}`;
-            document.getElementById('chk-shipping').innerText = `৳${state.shippingFee.toLocaleString('bn-BD')}`;
-            document.getElementById('chk-grandtotal').innerText = `৳${grandTotal.toLocaleString('bn-BD')}`;
-        }
-
-        function handlePlaceOrder(e) {
-            e.preventDefault();
-
-            const name = document.getElementById('cust-name').value;
-            const phone = document.getElementById('cust-phone').value;
-            const address = document.getElementById('cust-address').value;
-            const payMethod = document.getElementById('cust-payment-method').value;
-            const trxId = document.getElementById('cust-trxid') ? document.getElementById('cust-trxid').value : '';
-            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-
-            const orderedItems = state.cart.map(item => ({
-                id: item.id,
-                name: item.name,
-                price: item.price,
-                quantity: item.quantity
-            }));
-
-            const newOrder = {
-                id: `ROVIX-${Math.floor(1000 + Math.random() * 9000)}`,
-                customerName: name,
-                phone: phone,
-                address: address,
-                items: orderedItems,
-                totalAmount: subtotal + state.shippingFee,
-                paymentMethod: payMethod.toUpperCase(),
-                trxId: trxId,
-                status: "পেন্ডিং",
-                date: new Date().toISOString().split('T')[0]
-            };
-
-            state.orders.unshift(newOrder);
-            state.cart = [];
-            saveState();
-
-            updateCartBadge();
-            closeCheckoutModal();
-
-            showToast(`ধন্যবাদ! আপনার অর্ডার সফলভাবে গ্রহণ করা হয়েছে। ID: ${newOrder.id}`, 'success');
-        }
-
-        function openAdminLoginModal() {
-            if (state.isAdminLoggedIn) {
-                state.view = 'admin';
-                const footer = document.getElementById('store-footer');
-                if(footer) footer.classList.add('hidden');
-                renderAdminView();
-            } else {
-                document.getElementById('admin-login-modal').classList.remove('hidden');
-            }
-        }
-
-        function closeAdminLoginModal() {
-            document.getElementById('admin-login-modal').classList.add('hidden');
-        }
-
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const pass = document.getElementById('admin-pass-input').value;
-            if (pass === state.siteSettings.adminPassword) {
-                state.isAdminLoggedIn = true;
-                state.view = 'admin';
-                closeAdminLoginModal();
-                const footer = document.getElementById('store-footer');
-                if(footer) footer.classList.add('hidden');
-                renderAdminView();
-                showToast("এডমিন ড্যাশবোর্ডে প্রবেশের অনুমতি দেওয়া হয়েছে!");
-            } else {
-                showToast("ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।", 'error');
-            }
-        }
-
-        function updateOrderStatus(orderId, newStatus) {
-            const order = state.orders.find(o => o.id === orderId);
-            if (order) {
-                order.status = newStatus;
-                saveState();
-                renderAdminView();
-                showToast(`অর্ডার স্ট্যাটাস পরিবর্তন করা হয়েছে: ${newStatus}`);
-            }
-        }
-
-        let tempUploadedImages = [];
-        function handleImageUpload(e) {
-            const files = e.target.files;
-            if (files && files.length > 0) {
-                tempUploadedImages = [];
-                let loadedCount = 0;
-
-                Array.from(files).forEach((file) => {
-                    const reader = new FileReader();
-                    reader.onload = function(event) {
-                        const img = new Image();
-                        img.onload = function() {
-                            const canvas = document.createElement('canvas');
-                            const maxWidth = 500;
-                            const scaleSize = maxWidth / img.width;
-                            
-                            if (scaleSize < 1) {
-                                canvas.width = maxWidth;
-                                canvas.height = img.height * scaleSize;
-                            } else {
-                                canvas.width = img.width;
-                                canvas.height = img.height;
-                            }
-
-                            const ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-                            const compressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
-                            tempUploadedImages.push(compressedBase64);
-                            loadedCount++;
-
-                            if (loadedCount === files.length) {
-                                document.getElementById('p-imgs-data').value = JSON.stringify(tempUploadedImages);
-                                const previewBox = document.getElementById('p-img-preview-box');
-                                if (previewBox) {
-                                    previewBox.innerHTML = tempUploadedImages.map(src => `<img src="${src}" class="w-12 h-12 object-cover rounded-lg border border-gold-500/30">`).join('');
-                                    previewBox.classList.remove('hidden');
-                                }
-                                showToast(`${loadedCount} টি ছবি সফলভাবে অপ্টিমাইজ করা হয়েছে!`);
-                            }
-                        };
-                        img.src = event.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
-        }
-
-        let tempHeroImages = [];
-        function handleHeroImagesUpload(e) {
-            const files = e.target.files;
-            if (files && files.length > 0) {
-                tempHeroImages = [];
-                let loadedCount = 0;
-                Array.from(files).forEach((file) => {
-                    const reader = new FileReader();
-                    reader.onload = function(event) {
-                        const img = new Image();
-                        img.onload = function() {
-                            const canvas = document.createElement('canvas');
-                            const maxWidth = 600;
-                            const scaleSize = maxWidth / img.width;
-                            if (scaleSize < 1) {
-                                canvas.width = maxWidth;
-                                canvas.height = img.height * scaleSize;
-                            } else {
-                                canvas.width = img.width;
-                                canvas.height = img.height;
-                            }
-                            const ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                            tempHeroImages.push(canvas.toDataURL('image/jpeg', 0.7));
-                            loadedCount++;
-                            if (loadedCount === files.length) {
-                                document.getElementById('set-hero-images-data').value = JSON.stringify(tempHeroImages);
-                                const previewBox = document.getElementById('hero-img-preview-box');
-                                if (previewBox) {
-                                    previewBox.innerHTML = tempHeroImages.map(src => `<img src="${src}" class="w-14 h-14 object-cover rounded-lg border border-gold-500/30">`).join('');
-                                    previewBox.classList.remove('hidden');
-                                }
-                                showToast(`${loadedCount} টি ব্যানার ছবি সিলেক্ট হয়েছে!`);
-                            }
-                        };
-                        img.src = event.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
-        }
-
-        let tempVideoFile = '';
-        let tempVideoThumb = '';
-        function handleVideoFileUpload(e) {
-            const file = e.target.files[0];
-            if (file) {
-                // Check if file size is too big (> 3MB) to prevent localStorage crash
-                if (file.size > 3 * 1024 * 1024) {
-                    showToast("ভিডিও সাইজ খুব বড়! দয়া করে ৩ মেগাবাইটের কম সাইজের ছোট ভিডিও বা রিলস দিন।", "error");
-                    e.target.value = "";
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    tempVideoFile = event.target.result;
-                    document.getElementById('v-url-data').value = tempVideoFile;
-                    showToast("ভিডিও ফাইল সফলভাবে আপলোড হয়েছে!");
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function handleVideoThumbUpload(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    const img = new Image();
-                    img.onload = function() {
-                        const canvas = document.createElement('canvas');
-                        canvas.width = 300;
-                        canvas.height = 533; // 9:16 ratio
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        tempVideoThumb = canvas.toDataURL('image/jpeg', 0.6);
-                        document.getElementById('v-thumb-data').value = tempVideoThumb;
-                        const prev = document.getElementById('v-thumb-preview');
-                        if(prev) {
-                            prev.src = tempVideoThumb;
-                            prev.classList.remove('hidden');
-                        }
-                        showToast("ভিডিও থাম্বনেইল সফলভাবে অপ্টিমাইজ হয়েছে!");
-                    };
-                    img.src = event.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function renderAdminView() {
-            const main = document.getElementById('main-container');
-            if(!main) return;
-
-            let html = `
-            <div class="bg-matte-900 min-h-screen text-stone-200 flex flex-col md:flex-row border-t border-gold-500/30">
-                <aside class="w-full md:w-64 bg-matte-800 p-6 border-r border-gold-500/20 space-y-6">
-                    <div class="border-b border-stone-800 pb-4 flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-gold-400 uppercase tracking-widest block">সিকিউর মোড</span>
-                            <h3 class="text-lg font-serif font-bold text-white">ROVIX কন্ট্রোল</h3>
-                        </div>
-                        <button onclick="switchCategory('all')" title="স্টোরে ফিরে যান" class="text-stone-400 hover:text-white">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                        </button>
-                    </div>
-
-                    <nav class="space-y-2">
-                        <button onclick="switchAdminTab('dashboard')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-xs transition ${state.adminTab === 'dashboard' ? 'gold-gradient-bg text-matte-900 shadow-lg' : 'text-stone-400 hover:bg-matte-700 hover:text-white'}">
-                            <i class="fa-solid fa-chart-line"></i> ড্যাশবোর্ড ওভারভিউ
-                        </button>
-                        <button onclick="switchAdminTab('products')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-xs transition ${state.adminTab === 'products' ? 'gold-gradient-bg text-matte-900 shadow-lg' : 'text-stone-400 hover:bg-matte-700 hover:text-white'}">
-                            <i class="fa-solid fa-boxes-stacked"></i> পণ্য ব্যবস্থাপনা (${state.products.length})
-                        </button>
-                        <button onclick="switchAdminTab('videos')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-xs transition ${state.adminTab === 'videos' ? 'gold-gradient-bg text-matte-900 shadow-lg' : 'text-stone-400 hover:bg-matte-700 hover:text-white'}">
-                            <i class="fa-solid fa-video"></i> ওয়াচ অ্যান্ড শপ ভিডিও (${state.videos.length})
-                        </button>
-                        <button onclick="switchAdminTab('categories')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-xs transition ${state.adminTab === 'categories' ? 'gold-gradient-bg text-matte-900 shadow-lg' : 'text-stone-400 hover:bg-matte-700 hover:text-white'}">
-                            <i class="fa-solid fa-layer-group"></i> ক্যাটাগরি কন্ট্রোল (${state.categories.length})
-                        </button>
-                        <button onclick="switchAdminTab('orders')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-xs transition ${state.adminTab === 'orders' ? 'gold-gradient-bg text-matte-900 shadow-lg' : 'text-stone-400 hover:bg-matte-700 hover:text-white'}">
-                            <i class="fa-solid fa-receipt"></i> কাস্টমার অর্ডার (${state.orders.length})
-                        </button>
-                        <button onclick="switchAdminTab('settings')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-xs transition ${state.adminTab === 'settings' ? 'gold-gradient-bg text-matte-900 shadow-lg' : 'text-stone-400 hover:bg-matte-700 hover:text-white'}">
-                            <i class="fa-solid fa-gears"></i> সাইট ও ব্যানার সেটিংস
-                        </button>
-                    </nav>
-                </aside>
-
-                <main class="flex-1 p-6 md:p-10">
+                <div class="space-y-3">
+                    ${listHtml}
+                </div>
             `;
+        }
 
-            if (state.adminTab === 'dashboard') {
-                const totalRev = state.orders.reduce((sum, o) => sum + o.totalAmount, 0);
-                html += `
-                <div class="space-y-8">
-                    <div>
-                        <h2 class="text-2xl font-serif font-bold text-white">ব্যবসার ওভারভিউ</h2>
-                        <p class="text-xs text-stone-400">লাইভ সেলস ও কাস্টমার অ্যাক্টিভিটি রিপোর্ট</p>
-                    </div>
+        // ==========================================
+        // 7. VIEW 3: EXPENSE ENTRY (খরচ এন্ট্রি)
+        // ==========================================
+        function renderExpensesView(container) {
+            const todayStr = TODAY.toISOString().split('T')[0];
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                        <div class="bg-matte-800 p-6 rounded-2xl border border-gold-500/20">
-                            <span class="text-stone-400 text-xs font-bold uppercase block">মোট বিক্রি</span>
-                            <span class="text-3xl font-black text-gold-400 mt-2 block">৳${totalRev.toLocaleString('bn-BD')}</span>
-                        </div>
-                        <div class="bg-matte-800 p-6 rounded-2xl border border-gold-500/20">
-                            <span class="text-stone-400 text-xs font-bold uppercase block">মোট অর্ডার</span>
-                            <span class="text-3xl font-black text-white mt-2 block">${state.orders.length} টি</span>
-                        </div>
-                        <div class="bg-matte-800 p-6 rounded-2xl border border-gold-500/20">
-                            <span class="text-stone-400 text-xs font-bold uppercase block">মোট প্রোডাক্ট</span>
-                            <span class="text-3xl font-black text-gold-400 mt-2 block">${state.products.length} টি</span>
-                        </div>
-                    </div>
-                </div>
-                `;
-            } else if (state.adminTab === 'products') {
-                const pEdit = state.editingProduct;
-                html += `
-                <div class="space-y-8">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <h2 class="text-2xl font-serif font-bold text-white">${pEdit ? 'পণ্য এডিট করুন' : 'নতুন পণ্য এড করুন'}</h2>
-                            <p class="text-xs text-stone-400">ডিভাইস থেকে সরাসরি একাধিক ছবি আপলোড করুন</p>
-                        </div>
-                        ${pEdit ? `
-                            <button onclick="cancelProductEdit()" class="bg-stone-700 hover:bg-stone-600 text-white text-xs px-4 py-2 rounded-xl">নতুন পণ্য তৈরির মোডে ফিরে যান</button>
-                        ` : ''}
-                    </div>
-                    
-                    <form onsubmit="handleSaveProduct(event)" class="bg-matte-800 p-6 rounded-2xl border border-gold-500/20 space-y-4">
-                        <input type="hidden" id="p-edit-id" value="${pEdit ? pEdit.id : ''}">
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-gold-400 uppercase mb-1">পণ্যের নাম *</label>
-                                <input type="text" required id="p-name" value="${pEdit ? pEdit.name : ''}" placeholder="রোভিক্স স্নিকার্স..." class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
+            const expenseListHtml = appData.expenses.length === 0
+                ? `<div class="bg-navycard/70 border border-white/10 rounded-2xl p-6 text-center text-xs text-gray-400">এখনো কোনো খরচ যুক্ত করা হয়নি।</div>`
+                : appData.expenses.slice().reverse().map(exp => `
+                    <div class="bg-navycard/90 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-receipt"></i>
                             </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gold-400 uppercase mb-1">ক্যাটাগরি *</label>
-                                <select id="p-cat" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
-                                    ${state.categories.map(c => `<option value="${c.id}" ${pEdit && pEdit.category === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
-                                </select>
+                            <div class="min-w-0">
+                                <h4 class="text-sm font-bold text-white truncate">${escapeHtml(exp.title)}</h4>
+                                <p class="text-[11px] text-gray-400">${formatDateBn(exp.date)}</p>
                             </div>
                         </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-gold-400 uppercase mb-1">মূল্য / ডিসকাউন্ট প্রাইজ (৳) *</label>
-                                <input type="number" required id="p-price" value="${pEdit ? pEdit.price : ''}" placeholder="2500" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gold-400 uppercase mb-1">পূর্বের / রেগুলার প্রাইজ (ঐচ্ছিক)</label>
-                                <input type="number" id="p-old-price" value="${pEdit && pEdit.oldPrice ? pEdit.oldPrice : ''}" placeholder="3000" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gold-400 uppercase mb-1">ব্যাজ (যেমন: BESTSELLER)</label>
-                                <input type="text" id="p-badge" value="${pEdit && pEdit.badge ? pEdit.badge : 'BESTSELLER'}" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-gold-400 uppercase mb-1">প্রোফাইল থেকে ছবি আপলোড করুন *</label>
-                                <input type="file" accept="image/*" multiple id="p-img-files" onchange="handleImageUpload(event)" class="w-full px-3 py-2 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs file:mr-4 file:py-1.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-matte-900 hover:file:bg-gold-400">
-                                <input type="hidden" id="p-imgs-data" value="">
-                                <div id="p-img-preview-box" class="hidden mt-2 flex items-center gap-2 flex-wrap"></div>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gold-400 uppercase mb-1">উপলব্ধ সাইজসমূহ</label>
-                                <input type="text" id="p-sizes" value="${pEdit && pEdit.sizes ? pEdit.sizes : ''}" placeholder="যেমন: 39, 40, 41, 42" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-gold-400 uppercase mb-1">পণ্য ডেসক্রিপশন *</label>
-                            <textarea id="p-desc" rows="2" required placeholder="পণ্যের গুণাগুণ..." class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">${pEdit ? pEdit.description : ''}</textarea>
-                        </div>
-
-                        <button type="submit" class="gold-gradient-bg text-matte-900 font-extrabold px-8 py-3 rounded-xl text-xs shadow-lg">
-                            ${pEdit ? 'পণ্য আপডেট করুন' : 'পণ্য যোগ করুন'}
-                        </button>
-                    </form>
-
-                    <div class="bg-matte-800 rounded-2xl border border-gold-500/20 overflow-x-auto">
-                        <table class="w-full text-left text-xs text-stone-300">
-                            <thead class="bg-matte-900 text-stone-400 uppercase font-bold border-b border-stone-800">
-                                <tr>
-                                    <th class="p-3">ছবি</th>
-                                    <th class="p-3">পণ্যের নাম</th>
-                                    <th class="p-3">ক্যাটাগরি</th>
-                                    <th class="p-3">দাম</th>
-                                    <th class="p-3">সাইজ</th>
-                                    <th class="p-3">অ্যাকশন</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-stone-800">
-                                ${state.products.map(p => `
-                                    <tr>
-                                        <td class="p-3"><img src="${p.images ? p.images[0] : p.image}" loading="lazy" class="w-10 h-10 object-cover rounded"></td>
-                                        <td class="p-3 font-bold text-white">${p.name}</td>
-                                        <td class="p-3 text-gold-400 font-semibold">${state.categories.find(c => c.id === p.category)?.name || p.category}</td>
-                                        <td class="p-3 font-bold text-white">৳${p.price}${p.oldPrice ? `<span class="line-through text-stone-500 text-[10px]">৳${p.oldPrice}</span>` : ''}</td>
-                                        <td class="p-3 font-mono">${p.sizes || 'N/A'}</td>
-                                        <td class="p-3 space-x-2">
-                                            <button onclick="editProduct(${p.id})" class="bg-amber-900/40 hover:bg-amber-800 text-amber-200 px-3 py-1.5 rounded-lg text-xs font-bold">এডিট</button>
-                                            <button onclick="deleteProduct(${p.id})" class="bg-red-900/40 hover:bg-red-800 text-red-200 px-3 py-1.5 rounded-lg text-xs font-bold">ডিলেট</button>
-                                        </td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                `;
-            } else if (state.adminTab === 'videos') {
-                const vEdit = state.editingVideo;
-                html += `
-                <div class="space-y-8">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <h2 class="text-2xl font-serif font-bold text-white">${vEdit ? 'ভিডিও এডিট করুন' : 'ওয়াচ অ্যান্ড শপ ভিডিও যুক্ত করুন'}</h2>
-                            <p class="text-xs text-stone-400">ছোট সাইজের (৩ মেগাবাইটের নিচে) ভিডিও ফাইল ও থাম্বনেইল আপলোড করুন</p>
-                        </div>
-                        ${vEdit ? `
-                            <button onclick="cancelVideoEdit()" class="bg-stone-700 hover:bg-stone-600 text-white text-xs px-4 py-2 rounded-xl">নতুন ভিডিও মোডে ফিরে যান</button>
-                        ` : ''}
-                    </div>
-
-                    <form onsubmit="handleSaveVideo(event)" class="bg-matte-800 p-6 rounded-2xl border border-gold-500/20 space-y-4">
-                        <input type="hidden" id="v-edit-id" value="${vEdit ? vEdit.id : ''}">
-                        
-                        <div>
-                            <label class="block text-xs font-bold text-gold-400 uppercase mb-1">ভিডিও টাইটেল / নাম *</label>
-                            <input type="text" required id="v-title" value="${vEdit ? vEdit.title : ''}" placeholder="যেমন: Luxury Wallet Review" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-gold-400 uppercase mb-1">ভিডিও ফাইল আপলোড (MP4 - ছোট সাইজ) *</label>
-                                <input type="file" accept="video/mp4,video/*" id="v-file-input" onchange="handleVideoFileUpload(event)" class="w-full px-3 py-2 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs file:mr-4 file:py-1.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-matte-900 hover:file:bg-gold-400">
-                                <input type="hidden" id="v-url-data" value="${vEdit ? vEdit.videoUrl : ''}">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gold-400 uppercase mb-1">ভিডিও থাম্বনেইল ছবি আপলোড *</label>
-                                <input type="file" accept="image/*" id="v-thumb-input" onchange="handleVideoThumbUpload(event)" class="w-full px-3 py-2 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs file:mr-4 file:py-1.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-matte-900 hover:file:bg-gold-400">
-                                <input type="hidden" id="v-thumb-data" value="${vEdit ? vEdit.thumbnail : ''}">
-                                <img id="v-thumb-preview" src="${vEdit ? vEdit.thumbnail : ''}" class="w-12 h-12 object-cover rounded mt-2 ${vEdit ? '' : 'hidden'}">
-                            </div>
-                        </div>
-
-                        <button type="submit" class="gold-gradient-bg text-matte-900 font-extrabold px-8 py-3 rounded-xl text-xs shadow-lg">
-                            ${vEdit ? 'ভিডিও আপডেট করুন' : 'ভিডিও যোগ করুন'}
-                        </button>
-                    </form>
-
-                    <div class="bg-matte-800 rounded-2xl border border-gold-500/20 overflow-x-auto">
-                        <table class="w-full text-left text-xs text-stone-300">
-                            <thead class="bg-matte-900 text-stone-400 uppercase font-bold border-b border-stone-800">
-                                <tr>
-                                    <th class="p-3">থাম্বনেইল</th>
-                                    <th class="p-3">টাইটেল</th>
-                                    <th class="p-3">অ্যাকশন</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-stone-800">
-                                ${state.videos.map(v => `
-                                    <tr>
-                                        <td class="p-3"><img src="${v.thumbnail}" class="w-10 h-10 object-cover rounded"></td>
-                                        <td class="p-3 font-bold text-white">${v.title}</td>
-                                        <td class="p-3 space-x-2">
-                                            <button onclick="editVideo(${v.id})" class="bg-amber-900/40 hover:bg-amber-800 text-amber-200 px-3 py-1.5 rounded-lg text-xs font-bold">এডিট</button>
-                                            <button onclick="deleteVideo(${v.id})" class="bg-red-900/40 hover:bg-red-800 text-red-200 px-3 py-1.5 rounded-lg text-xs font-bold">ডিলেট</button>
-                                        </td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                `;
-            } else if (state.adminTab === 'categories') {
-                html += `
-                <div class="space-y-8">
-                    <div>
-                        <h2 class="text-2xl font-serif font-bold text-white">ক্যাটাগরি ম্যানেজমেন্ট</h2>
-                        <p class="text-xs text-stone-400">নতুন ক্যাটাগরি এড করুন অথবা ডিলেট করুন</p>
-                    </div>
-
-                    <form onsubmit="handleAddCategory(event)" class="bg-matte-800 p-6 rounded-2xl border border-gold-500/20 grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-gold-400 uppercase mb-1">ক্যাটাগরি আইডি (English) *</label>
-                            <input type="text" required id="cat-id-input" placeholder="যেমন: jackets" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gold-400 uppercase mb-1">ক্যাটাগরির নাম (বাংলা) *</label>
-                            <input type="text" required id="cat-name-input" placeholder="যেমন: লেদার জ্যাকেট" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
-                        </div>
-                        <div class="flex items-end">
-                            <button type="submit" class="w-full gold-gradient-bg text-matte-900 font-extrabold py-2.5 rounded-xl text-xs shadow-lg">
-                                <i class="fa-solid fa-plus mr-1"></i> ক্যাটাগরি যোগ করুন
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="text-sm font-bold text-rose-400">- ${formatCurrency(exp.amount)}</span>
+                            <button onclick="deleteExpense('${exp.id}')" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-rose-500/20 text-gray-400 hover:text-rose-400 flex items-center justify-center transition">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
                             </button>
                         </div>
-                    </form>
+                    </div>
+                `).join('');
 
-                    <div class="bg-matte-800 rounded-2xl border border-gold-500/20 overflow-x-auto">
-                        <table class="w-full text-left text-xs text-stone-300">
-                            <thead class="bg-matte-900 text-stone-400 uppercase font-bold border-b border-stone-800">
-                                <tr>
-                                    <th class="p-4">আইডি</th>
-                                    <th class="p-4">নাম</th>
-                                    <th class="p-4">অ্যাকশন</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-stone-800">
-                                ${state.categories.map(c => `
-                                    <tr>
-                                        <td class="p-4 font-mono text-gold-400">${c.id}</td>
-                                        <td class="p-4 font-bold text-white">${c.name}</td>
-                                        <td class="p-4">
-                                            <button onclick="deleteCategory('${c.id}')" class="bg-red-900/40 hover:bg-red-800 text-red-200 px-3 py-1.5 rounded-lg text-xs font-bold">ডিলেট</button>
-                                        </td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
+            container.innerHTML = `
+                <div class="mb-3 px-1">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-file-invoice-dollar text-goldAccent"></i> খরচ এন্ট্রি ও হিসাব
+                    </h3>
+                    <p class="text-[11px] text-gray-400">এখানে খরচ যুক্ত করলে ড্যাশবোর্ডের নিট প্রফিট থেকে অটোমেটিক বিয়োগ হবে</p>
                 </div>
-                `;
-            } else if (state.adminTab === 'orders') {
-                html += `
-                <div class="space-y-6">
-                    <h2 class="text-2xl font-serif font-bold text-white">কাস্টমার অর্ডারসমূহ</h2>
-                    <div class="bg-matte-800 rounded-2xl border border-gold-500/20 overflow-x-auto">
-                        <table class="w-full text-left text-xs text-stone-300">
-                            <thead class="bg-matte-900 text-stone-400 uppercase font-bold border-b border-stone-800">
-                                <tr>
-                                    <th class="p-3">অর্ডার আইডি</th>
-                                    <th class="p-3">কাস্টমার</th>
-                                    <th class="p-3">অর্ডারকৃত পণ্য</th>
-                                    <th class="p-3">পেমেন্ট</th>
-                                    <th class="p-3">সর্বমোট</th>
-                                    <th class="p-3">স্ট্যাটাস</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-stone-800">
-                                ${state.orders.length === 0 ? `
-                                    <tr><td colspan="6" class="p-6 text-center text-stone-500">কোনো অর্ডার পাওয়া যায়নি।</td></tr>
-                                ` : state.orders.map(o => `
-                                    <tr>
-                                        <td class="p-3 font-bold text-gold-400">${o.id}<br><span class="text-stone-500 text-[10px]">${o.date}</span></td>
-                                        <td class="p-3">
-                                            <span class="font-bold text-white block">${o.customerName}</span>
-                                            <span class="text-stone-400 text-[11px] block">${o.phone}</span>
-                                            <span class="text-stone-500 text-[10px] block line-clamp-1">${o.address}</span>
-                                        </td>
-                                        <td class="p-3">
-                                            ${(o.items || []).map(i => `<div class="text-white text-[11px]">• ${i.name} (x${i.quantity})</div>`).join('')}
-                                        </td>
-                                        <td class="p-3 font-semibold text-amber-300">
-                                            ${o.paymentMethod}${o.trxId ? `<span class="block text-stone-400 font-mono text-[10px]">TrxID: ${o.trxId}</span>` : ''}
-                                        </td>
-                                        <td class="p-3 font-bold text-white">৳${o.totalAmount}</td>
-                                        <td class="p-3">
-                                            <select onchange="updateOrderStatus('${o.id}', this.value)" class="bg-matte-900 border border-gold-500/30 text-gold-400 text-[11px] font-bold py-1 px-2 rounded">
-                                                <option value="পেন্ডিং" ${o.status === 'পেন্ডিং' ? 'selected' : ''}>পেন্ডিং</option>
-                                                <option value="প্রসেসিং" ${o.status === 'প্রসেসিং' ? 'selected' : ''}>প্রসেসিং</option>
-                                                <option value="ডেলিভার্ড" ${o.status === 'ডেলিভার্ড' ? 'selected' : ''}>ডেলিভার্ড</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                `;
-            } else if (state.adminTab === 'settings') {
-                const s = state.siteSettings;
-                html += `
-                <div class="space-y-6">
+
+                <!-- Quick Expense Entry Form -->
+                <form onsubmit="addExpense(event)" class="bg-navycard border border-goldAccent/30 rounded-3xl p-4 mb-4 shadow-lg space-y-3">
                     <div>
-                        <h2 class="text-2xl font-serif font-bold text-white">ওয়েবসাইট ও হিরো ব্যানার স্লাইডার সেটিংস</h2>
-                        <p class="text-xs text-stone-400">প্রোফাইল থেকে একাধিক ব্যানার ছবি সরাসরি সিলেক্ট করুন</p>
+                        <label class="block text-xs font-medium text-gray-300 mb-1">খরচের বিবরণ *</label>
+                        <input type="text" id="expTitle" required placeholder="যেমন: মেইন লাইন বিল, রাউটার মেরামত, বিদ্যুৎ বিল"
+                            class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-goldAccent">
                     </div>
-
-                    <form onsubmit="handleSaveSiteSettings(event)" class="bg-matte-800 p-6 rounded-2xl border border-gold-500/20 space-y-6">
-                        <div class="border-b border-stone-800 pb-6 space-y-4">
-                            <h3 class="text-base font-bold text-gold-400 font-serif">এডমিন পাসওয়ার্ড ও কন্টাক্ট</h3>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-stone-300 uppercase mb-1">এডমিন পাসওয়ার্ড</label>
-                                    <input type="text" required id="set-admin-pass" value="${s.adminPassword}" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs font-mono">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-stone-300 uppercase mb-1">ফোন নম্বর</label>
-                                    <input type="text" required id="set-phone" value="${s.phone}" class="w-full px-4 py-2.5 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="space-y-4">
-                            <h3 class="text-base font-bold text-gold-400 font-serif">হিরো ব্যানার স্লাইডার ছবি আপলোড (একাধিক)</h3>
-                            <div>
-                                <input type="file" accept="image/*" multiple id="set-hero-file-input" onchange="handleHeroImagesUpload(event)" class="w-full px-3 py-2 bg-matte-900 border border-stone-700 rounded-xl text-white text-xs file:mr-4 file:py-1.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-matte-900 hover:file:bg-gold-400">
-                                <input type="hidden" id="set-hero-images-data" value="">
-                                <div id="hero-img-preview-box" class="hidden mt-3 flex items-center gap-2 flex-wrap"></div>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="gold-gradient-bg text-matte-900 font-extrabold px-8 py-3 rounded-xl text-xs shadow-lg">সেটিংস সেভ করুন</button>
-                    </form>
-                </div>
-                `;
-            }
-
-            html += `
-                </main>
-            </div>
-            `;
-
-            main.innerHTML = html;
-        }
-
-        function switchAdminTab(tab) {
-            state.adminTab = tab;
-            state.editingProduct = null;
-            state.editingVideo = null;
-            renderAdminView();
-        }
-
-        function editProduct(productId) {
-            state.editingProduct = state.products.find(p => p.id === productId);
-            state.adminTab = 'products';
-            renderAdminView();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function cancelProductEdit() {
-            state.editingProduct = null;
-            renderAdminView();
-        }
-
-        function deleteProduct(productId) {
-            if (confirm("আপনি কি নিশ্চিতভাবে এই পণ্যটি ডিলেট করতে চান?")) {
-                state.products = state.products.filter(p => p.id !== productId);
-                saveState();
-                renderAdminView();
-                showToast("পণ্য ডিলেট করা হয়েছে।");
-            }
-        }
-
-        function editVideo(videoId) {
-            state.editingVideo = state.videos.find(v => v.id === videoId);
-            state.adminTab = 'videos';
-            renderAdminView();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function cancelVideoEdit() {
-            state.editingVideo = null;
-            renderAdminView();
-        }
-
-        function deleteVideo(videoId) {
-            if (confirm("আপনি কি নিশ্চিতভাবে এই ভিডিওটি ডিলেট করতে চান?")) {
-                state.videos = state.videos.filter(v => v.id !== videoId);
-                saveState();
-                renderAdminView();
-                showToast("ভিডিও ডিলেট করা হয়েছে।");
-            }
-        }
-
-        function handleSaveVideo(e) {
-            e.preventDefault();
-            const editId = document.getElementById('v-edit-id').value;
-            const title = document.getElementById('v-title').value;
-            const videoUrl = document.getElementById('v-url-data').value || (state.editingVideo ? state.editingVideo.videoUrl : '');
-            const thumbnail = document.getElementById('v-thumb-data').value || (state.editingVideo ? state.editingVideo.thumbnail : '');
-
-            if (!videoUrl) {
-                showToast("অনুগ্রহ করে একটি ছোট ভিডিও ফাইল আপলোড করুন!", "error");
-                return;
-            }
-
-            if (editId) {
-                const vIndex = state.videos.findIndex(v => v.id == editId);
-                if (vIndex !== -1) {
-                    state.videos[vIndex] = { ...state.videos[vIndex], title, videoUrl, thumbnail };
-                    showToast("ভিডিও সফলভাবে আপডেট হয়েছে!");
-                }
-            } else {
-                const newVid = {
-                    id: Date.now(),
-                    title,
-                    videoUrl,
-                    thumbnail
-                };
-                state.videos.unshift(newVid);
-                showToast("নতুন ভিডিও সফলভাবে যোগ করা হয়েছে!");
-            }
-
-            state.editingVideo = null;
-            saveState();
-            renderAdminView();
-        }
-
-        function handleSaveProduct(e) {
-            e.preventDefault();
-            const editId = document.getElementById('p-edit-id').value;
-
-            const name = document.getElementById('p-name').value;
-            const category = document.getElementById('p-cat').value;
-            const price = parseFloat(document.getElementById('p-price').value);
-            const oldPriceVal = document.getElementById('p-old-price').value;
-            const oldPrice = oldPriceVal ? parseFloat(oldPriceVal) : null;
-            const badge = document.getElementById('p-badge').value;
-            const sizes = document.getElementById('p-sizes').value;
-            const description = document.getElementById('p-desc').value;
-            
-            let images = [];
-            const rawImgsData = document.getElementById('p-imgs-data').value;
-            if (rawImgsData) {
-                try { images = JSON.parse(rawImgsData); } catch(err) {}
-            }
-
-            if (images.length === 0) {
-                if (editId) {
-                    const existing = state.products.find(p => p.id == editId);
-                    images = existing ? (existing.images || [existing.image]) : ["https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&auto=format&fit=crop&q=80"];
-                } else {
-                    images = ["https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&auto=format&fit=crop&q=80"];
-                }
-            }
-
-            if (editId) {
-                const pIndex = state.products.findIndex(p => p.id == editId);
-                if (pIndex !== -1) {
-                    state.products[pIndex] = {
-                        ...state.products[pIndex],
-                        name, category, price, oldPrice, badge, sizes, images, image: images[0], description
-                    };
-                    showToast(`"${name}" প্রোডাক্ট সফলভাবে আপডেট হয়েছে!`);
-                }
-            } else {
-                const newProd = {
-                    id: Date.now(),
-                    name, category, price, oldPrice, badge, sizes, colors: "Black",
-                    stock: 20, rating: 5.0, reviewsCount: 1, images, image: images[0], description
-                };
-                state.products.unshift(newProd);
-                showToast(`"${name}" পণ্যটি সফলভাবে যোগ করা হয়েছে!`);
-            }
-
-            state.editingProduct = null;
-            saveState();
-            renderAdminView();
-        }
-
-        function handleAddCategory(e) {
-            e.preventDefault();
-            const id = document.getElementById('cat-id-input').value.toLowerCase().trim().replace(/\s+/g, '-');
-            const name = document.getElementById('cat-name-input').value.trim();
-
-            if (state.categories.some(c => c.id === id)) {
-                showToast("এই ক্যাটাগরি আইডিটি ইতিপূর্বে যুক্ত করা হয়েছে!", 'error');
-                return;
-            }
-
-            state.categories.push({ id, name, icon: 'fa-folder' });
-            saveState();
-            renderAdminView();
-            renderCategoryNavs();
-            showToast(`"${name}" ক্যাটাগরি সফলভাবে যুক্ত করা হয়েছে!`);
-        }
-
-        function deleteCategory(catId) {
-            if (confirm("আপনি কি নিশ্চিতভাবে এই ক্যাটাগরি সরাতে চান?")) {
-                state.categories = state.categories.filter(c => c.id !== catId);
-                saveState();
-                renderAdminView();
-                renderCategoryNavs();
-                showToast("ক্যাটাগরি সরায়ে দেওয়া হয়েছে।");
-            }
-        }
-
-        function handleSaveSiteSettings(e) {
-            e.preventDefault();
-            const rawHeroData = document.getElementById('set-hero-images-data').value;
-            let heroImgsArray = [];
-            if(rawHeroData) {
-                try { heroImgsArray = JSON.parse(rawHeroData); } catch(err){}
-            }
-
-            state.siteSettings.adminPassword = document.getElementById('set-admin-pass').value.trim();
-            state.siteSettings.phone = document.getElementById('set-phone').value.trim();
-            if (heroImgsArray.length > 0) {
-                state.siteSettings.heroImages = heroImgsArray;
-                state.siteSettings.heroImage = heroImgsArray[0];
-            }
-
-            saveState();
-            updateDynamicSiteInfo();
-            showToast("ওয়েবসাইট ও হিরো স্লাইডার সেটিংস সফলভাবে সংরক্ষিত হয়েছে!");
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-                e.preventDefault();
-                openAdminLoginModal();
-            }
-        });
-
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
-
-        function openSearchModal() {
-            document.getElementById('search-modal').classList.remove('hidden');
-            document.getElementById('search-input').focus();
-        }
-
-        function closeSearchModal() {
-            document.getElementById('search-modal').classList.add('hidden');
-        }
-
-        function handleSearch(query) {
-            const container = document.getElementById('search-results');
-            if (!query.trim()) {
-                container.innerHTML = '<p class="text-center text-stone-400 py-6 text-sm">খুঁজতে পণ্যের নাম টাইপ করুন</p>';
-                return;
-            }
-
-            const matched = state.products.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
-            if (matched.length === 0) {
-                container.innerHTML = '<p class="text-center text-stone-400 py-6 text-sm">কোনো ফলাফল পাওয়া যায়নি</p>';
-                return;
-            }
-
-            container.innerHTML = matched.map(p => `
-                <div class="flex items-center justify-between p-2 hover:bg-matte-900 rounded-lg cursor-pointer" onclick="closeSearchModal(); switchCategory('all');">
-                    <div class="flex items-center gap-3">
-                        <img src="${p.images ? p.images[0] : p.image}" loading="lazy" class="w-10 h-10 rounded object-cover">
+                    <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <th class="font-bold text-white text-xs">${p.name}</h5>
-                            <p class="text-gold-400 font-extrabold text-xs">৳${p.price.toLocaleString('bn-BD')}</p>
+                            <label class="block text-xs font-medium text-gray-300 mb-1">টাকার পরিমাণ (৳) *</label>
+                            <input type="number" id="expAmount" required min="1" placeholder="500"
+                                class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-goldAccent">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1">তারিখ</label>
+                            <input type="date" id="expDate" value="${todayStr}" required
+                                class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-goldAccent">
                         </div>
                     </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-goldLight text-obsidian text-sm font-bold shadow-gold-glow active:scale-95 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i> খরচ যুক্ত করুন
+                    </button>
+                </form>
+
+                <!-- Recent Expenses List -->
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2.5 px-1">খরচের তালিকা</h4>
+                <div class="space-y-2.5">
+                    ${expenseListHtml}
                 </div>
-            `).join('');
+            `;
         }
 
-        window.onload = function() {
-            renderStorefront();
-        };
+        // ==========================================
+        // 8. CRUD & INTERACTION HANDLERS
+        // ==========================================
+        function handleSearch(val) {
+            searchQuery = val;
+            renderCustomersView(document.getElementById('workspaceContainer'));
+        }
 
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW error:', err));
+        // Pay customer bill -> Removes automatically from Due List & adds to Income/Net Profit
+        function payCustomerBill(id) {
+            const idx = appData.customers.findIndex(c => c.id === id);
+            if (idx === -1) return;
+
+            const cust = appData.customers[idx];
+            appData.customers[idx].paidMonth = CURRENT_MONTH_KEY;
+
+            // Smooth exit animation if currently viewing Due List
+            const dueCard = document.getElementById(`due-card-${id}`);
+            if (dueCard) {
+                dueCard.style.opacity = '0';
+                dueCard.style.transform = 'translateX(30px)';
+                setTimeout(() => {
+                    saveData();
+                    showToast(`${cust.name}-এর ${formatCurrency(cust.bill)} বিল পরিশোধিত হয়েছে!`);
+                    openWaCardsModal(id, 'paid');
+                }, 220);
+            } else {
+                saveData();
+                showToast(`${cust.name}-এর বিল পরিশোধিত হিসেবে যুক্ত হয়েছে!`);
+                openWaCardsModal(id, 'paid');
+            }
+        }
+
+        function toggleCustomerUnpaid(id) {
+            const idx = appData.customers.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            appData.customers[idx].paidMonth = '';
+            saveData();
+            showToast('গ্রাহকের বিল পুনরায় বকেয়া/আনপেইড করা হয়েছে।');
+        }
+
+        function addExpense(e) {
+            e.preventDefault();
+            const titleEl = document.getElementById('expTitle');
+            const amountEl = document.getElementById('expAmount');
+            const dateEl = document.getElementById('expDate');
+
+            const title = titleEl.value.trim();
+            const amount = Number(amountEl.value);
+            const date = dateEl.value;
+
+            if (!title || amount <= 0) return;
+
+            appData.expenses.push({
+                id: 'e_' + Date.now(),
+                title,
+                amount,
+                date
             });
+
+            saveData();
+            showToast(`"${title}" (${formatCurrency(amount)}) খরচে যুক্ত হয়েছে।`);
         }
+
+        function deleteExpense(id) {
+            appData.expenses = appData.expenses.filter(e => e.id !== id);
+            saveData();
+            showToast('খরচের এন্ট্রি মুছে ফেলা হয়েছে।');
+        }
+
+        // Customer Modal Logic
+        function populateDueDayDropdown() {
+            const select = document.getElementById('custDueDay');
+            let options = '';
+            for (let d = 1; d <= 31; d++) {
+                options += `<option value="${d}">প্রতি মাসের ${toBengaliNumber(d)} তারিখ</option>`;
+            }
+            select.innerHTML = options;
+        }
+
+        function openCustomerModal(editId = null) {
+            const modal = document.getElementById('customerModal');
+            const title = document.getElementById('customerModalTitle');
+            const form = document.getElementById('customerForm');
+            form.reset();
+
+            if (editId) {
+                const cust = appData.customers.find(c => c.id === editId);
+                if (cust) {
+                    title.innerHTML = `<i class="fa-solid fa-user-pen text-goldAccent"></i> গ্রাহকের তথ্য সম্পাদনা`;
+                    document.getElementById('custId').value = cust.id;
+                    document.getElementById('custName').value = cust.name;
+                    document.getElementById('custPhone').value = cust.phone;
+                    document.getElementById('custBill').value = cust.bill;
+                    document.getElementById('custAddress').value = cust.address;
+                    document.getElementById('custDueDay').value = cust.dueDay;
+                    document.getElementById('custStatus').value = cust.status;
+                }
+            } else {
+                title.innerHTML = `<i class="fa-solid fa-user-plus text-sky-400"></i> নতুন গ্রাহক যুক্ত করুন`;
+                document.getElementById('custId').value = '';
+                document.getElementById('custDueDay').value = CURRENT_DAY;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCustomerModal() {
+            const modal = document.getElementById('customerModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCustomer(e) {
+            e.preventDefault();
+            const id = document.getElementById('custId').value;
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const bill = Number(document.getElementById('custBill').value);
+            const address = document.getElementById('custAddress').value.trim();
+            const dueDay = Number(document.getElementById('custDueDay').value);
+            const status = document.getElementById('custStatus').value;
+
+            if (id) {
+                const idx = appData.customers.findIndex(c => c.id === id);
+                if (idx !== -1) {
+                    appData.customers[idx] = {
+                        ...appData.customers[idx],
+                        name, phone, bill, address, dueDay, status
+                    };
+                    showToast('গ্রাহকের তথ্য আপডেট করা হয়েছে।');
+                }
+                closeCustomerModal();
+                saveData();
+            } else {
+                const newId = 'c_' + Date.now();
+                appData.customers.push({
+                    id: newId,
+                    name,
+                    phone,
+                    bill,
+                    address,
+                    dueDay,
+                    status,
+                    paidMonth: '' // New customer starts unpaid; if dueDay <= today, auto-appears in Due List!
+                });
+                showToast('নতুন গ্রাহক সফলভাবে যুক্ত হয়েছে!');
+                closeCustomerModal();
+                saveData();
+                // Automatically open WhatsApp cards highlighting the Welcome card
+                openWaCardsModal(newId, 'welcome');
+            }
+        }
+
+        // ==========================================
+        // 8.5 WHATSAPP 3 MESSAGE CARDS MODAL LOGIC
+        // ==========================================
+        function openWaCardsModal(custId, highlightType = null) {
+            const cust = appData.customers.find(c => c.id === custId);
+            if (!cust) return;
+
+            const cleanPhone = '88' + cust.phone.replace(/[^0-9]/g, '').replace(/^88/, '').replace(/^0/, '0');
+            const waPhone = '88' + cust.phone.replace(/[^0-9]/g, '').replace(/^88/, '').replace(/^0/, '');
+
+            // Card 1: শুভেচ্ছা বার্তা (Welcome Message on New Entry)
+            const welcomeMsg =
+`🌟 *স্বাগতম ও শুভেচ্ছা!* 🌟
+প্রিয় *${cust.name}*,
+আমাদের ওয়াইফাই পরিবারে যুক্ত হওয়ার জন্য আপনাকে আন্তরিক ধন্যবাদ ও অভিনন্দন! 🎉
+
+📋 *সংযোগের বিবরণ:*
+• রুম/ঠিকানা: ${cust.address}
+• মাসিক বিল: ৳${toBengaliNumber(cust.bill)}
+• বিল পরিশোধের তারিখ: প্রতি মাসের ${toBengaliNumber(cust.dueDay)} তারিখ
+
+নিরবচ্ছিন্ন ইন্টারনেট সেবা পেতে আমাদের সাথেই থাকুন। ধন্যবাদ! 🙏`;
+
+            // Card 2: মাসিক বকেয়া রিমাইন্ডার (Monthly Due Alert)
+            const dueMsg =
+`⚠️ *মাসিক ওয়াইফাই বিল বকেয়া বিজ্ঞপ্তি* ⚠️
+আসসালামু আলাইকুম প্রিয় *${cust.name}*,
+আপনার *${CURRENT_MONTH_LABEL}* মাসের ওয়াইফাই বিল বকেয়া হয়েছে।
+
+💳 *বিলের বিবরণ:*
+• রুম/ঠিকানা: ${cust.address}
+• বকেয়া টাকার পরিমাণ: *৳${toBengaliNumber(cust.bill)}*
+• নির্ধারিত তারিখ: প্রতি মাসের ${toBengaliNumber(cust.dueDay)} তারিখ
+
+সংযোগ সচল রাখতে অনুগ্রহ করে দ্রুত বিল পরিশোধ করার জন্য অনুরোধ করা হলো। ধন্যবাদ! 🙏`;
+
+            // Card 3: বিল পরিশোধের রিসিট (Payment Confirmation Receipt)
+            const paidMsg =
+`✅ *ওয়াইফাই বিল পরিশোধের রিসিট* ✅
+আসসালামু আলাইকুম প্রিয় *${cust.name}*,
+আপনার *${CURRENT_MONTH_LABEL}* মাসের ওয়াইফাই বিল সফলভাবে গৃহীত হয়েছে।
+
+🧾 *পরিশোধের বিবরণ:*
+• রুম/ঠিকানা: ${cust.address}
+• পরিশোধিত টাকা: *৳${toBengaliNumber(cust.bill)}*
+• অবস্থা: *পরিশোধিত (PAID)* ✔️
+
+সময়মতো বিল পরিশোধ করার জন্য আপনাকে আন্তরিক ধন্যবাদ! 🌟`;
+
+            const cards = [
+                {
+                    key: 'welcome',
+                    title: '১. শুভেচ্ছা বার্তা (নতুন এন্ট্রি)',
+                    desc: 'নতুন গ্রাহক যোগ করার পর স্বাগতম জানাতে পাঠান',
+                    icon: 'fa-handshake',
+                    accent: 'sky',
+                    borderClass: highlightType === 'welcome' ? 'border-2 border-sky-400 shadow-blue-glow' : 'border border-sky-500/30',
+                    badge: highlightType === 'welcome' ? 'সাজেস্টেড' : '',
+                    msg: welcomeMsg
+                },
+                {
+                    key: 'due',
+                    title: '২. মাসিক বকেয়া বার্তা',
+                    desc: 'নির্ধারিত তারিখ পার হলে বকেয়া বিলের কথা মনে করিয়ে দিন',
+                    icon: 'fa-bell',
+                    accent: 'rose',
+                    borderClass: highlightType === 'due' ? 'border-2 border-rose-400 shadow-rose-glow' : 'border border-rose-500/30',
+                    badge: highlightType === 'due' ? 'সাজেস্টেড' : '',
+                    msg: dueMsg
+                },
+                {
+                    key: 'paid',
+                    title: '৩. বিল পরিশোধের রিসিট',
+                    desc: 'টাকা পরিশোধ করার পর নিশ্চিতকরণ বার্তা পাঠান',
+                    icon: 'fa-circle-check',
+                    accent: 'emerald',
+                    borderClass: highlightType === 'paid' ? 'border-2 border-emeraldGlow shadow-emerald-glow' : 'border border-emeraldGlow/30',
+                    badge: highlightType === 'paid' ? 'সাজেস্টেড' : '',
+                    msg: paidMsg
+                }
+            ];
+
+            document.getElementById('waModalSub').innerHTML = `গ্রাহক: <span class="text-white font-semibold">${escapeHtml(cust.name)}</span> (${escapeHtml(cust.phone)})`;
+
+            const container = document.getElementById('waCardsContainer');
+            container.innerHTML = cards.map((card, index) => {
+                const encoded = encodeURIComponent(card.msg);
+                const waUrl = `https://wa.me/${waPhone}?text=${encoded}`;
+
+                const colorMap = {
+                    sky: { bg: 'bg-sky-500/15', text: 'text-sky-400', btn: 'from-sky-500 to-cyan-500 text-obsidian' },
+                    rose: { bg: 'bg-rose-500/15', text: 'text-rose-400', btn: 'from-rose-500 to-orange-500 text-white' },
+                    emerald: { bg: 'bg-emeraldGlow/15', text: 'text-emeraldGlow', btn: 'from-emeraldGlow to-emerald-600 text-obsidian' }
+                };
+                const c = colorMap[card.accent];
+
+                return `
+                    <div class="bg-obsidian/90 ${card.borderClass} rounded-2xl p-3.5 transition">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl ${c.bg} ${c.text} flex items-center justify-center shrink-0">
+                                    <i class="fa-solid ${card.icon}"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white flex items-center gap-1.5">
+                                        ${card.title}
+                                        ${card.badge ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full ${c.bg} ${c.text}">${card.badge}</span>` : ''}
+                                    </h4>
+                                    <p class="text-[11px] text-gray-400">${card.desc}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-2.5 text-[11px] text-gray-300 whitespace-pre-line leading-relaxed mb-3 max-h-28 overflow-y-auto">
+${escapeHtml(card.msg)}
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyCardMessage(${index})" data-msg="${encodeURIComponent(card.msg)}" id="copyWaBtn_${index}"
+                                class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-semibold border border-white/10 flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-copy"></i> কপি
+                            </button>
+                            <a href="${waUrl}" target="_blank" rel="noopener"
+                                class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r ${c.btn} text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> হোয়াটসঅ্যাপে পাঠান
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const modal = document.getElementById('waCardsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWaCardsModal() {
+            const modal = document.getElementById('waCardsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyCardMessage(idx) {
+            const btn = document.getElementById(`copyWaBtn_${idx}`);
+            if (!btn) return;
+            const text = decodeURIComponent(btn.getAttribute('data-msg'));
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('মেসেজ কার্ড কপি করা হয়েছে!');
+            } catch (e) {
+                showToast('কপি করা সম্ভব হয়নি।', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function deleteCustomer(id) {
+            appData.customers = appData.customers.filter(c => c.id !== id);
+            saveData();
+            showToast('গ্রাহকের তথ্য মুছে ফেলা হয়েছে।');
+        }
+
+        // Settings Modal Logic
+        function openSettingsModal() {
+            const modal = document.getElementById('settingsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settingsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function startNewBillingCycle() {
+            appData.customers = appData.customers.map(c => ({
+                ...c,
+                paidMonth: ''
+            }));
+            closeSettingsModal();
+            saveData();
+            showToast('সকল সক্রিয় গ্রাহক নতুন বিলিং সাইকেলে যুক্ত হয়েছেন!');
+        }
+
+        function copyBackupData() {
+            const text = JSON.stringify(appData, null, 2);
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('ব্যাকআপ ডেটা ক্লিপবোর্ডে কপি হয়েছে!');
+            } catch (err) {
+                showToast('কপি করা সম্ভব হয়নি।', 'error');
+            }
+            document.body.removeChild(textarea);
+            closeSettingsModal();
+        }
+
+        function resetToSampleData() {
+            appData = getInitialSampleData();
+            closeSettingsModal();
+            saveData();
+            showToast('স্যাম্পল ডেটা পুনরায় লোড করা হয়েছে।');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // ==========================================
+        // 9. BOOTSTRAP APP
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            populateDueDayDropdown();
+            refreshUI();
+        });
     </script>
 </body>
 </html>
